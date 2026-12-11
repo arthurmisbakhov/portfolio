@@ -1,0 +1,262 @@
+---
+import type { Locale } from '../content/home';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const videoUrl = 'https://kinescope.io/embed/64d1bd61-29a7-4765-b733-2829bfc587ee?autoplay=1&muted=1&loop=1&controls=0';
+---
+
+<section class="collage" aria-label={lang === 'ru' ? 'Мои работы и немного обо мне' : 'My work and a little about me'}>
+  <div class="collage__canvas">
+    <div class="piece piece--music" aria-hidden="true"></div>
+    <div class="piece piece--portrait" data-scroll-parallax="192">
+      <iframe
+        src={videoUrl}
+        title={lang === 'ru' ? 'Видеопортрет Артура' : 'Arthur’s video portrait'}
+        allow="autoplay; encrypted-media"
+        loading="lazy"
+        tabindex="-1"
+        aria-hidden="true"
+      ></iframe>
+    </div>
+    <div class="piece piece--headphones" data-scroll-parallax="-256" aria-hidden="true"></div>
+    <div class="piece piece--eight piece--desktop" aria-hidden="true"></div>
+    <div class="piece piece--phone" aria-hidden="true"></div>
+    <div class="piece piece--eyes piece--desktop" aria-hidden="true">
+      <img src="/images/collage/eyes-bg-svg.svg" width="104" height="81" alt="" loading="lazy" decoding="async" />
+      <img data-eye-pupils src="/images/collage/eyes-svg.svg" width="104" height="81" alt="" loading="lazy" decoding="async" />
+    </div>
+    <div class="piece piece--racing piece--desktop" aria-hidden="true"></div>
+    <div class="piece piece--hello" aria-hidden="true"></div>
+    <div class="piece piece--key" data-scroll-parallax="-192" aria-hidden="true"></div>
+    <div class="piece piece--petersburg" aria-hidden="true"></div>
+  </div>
+</section>
+
+<script>
+  const pupils = document.querySelector<HTMLElement>('[data-eye-pupils]');
+
+  if (pupils) {
+    const motion = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    let offset = 0;
+    let frame = 0;
+
+    const move = (next: number) => {
+      offset = next;
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        pupils.style.setProperty('--pupil-y', `${offset}%`);
+        frame = 0;
+      });
+    };
+
+    const reset = () => move(0);
+
+    window.addEventListener('pointermove', (event) => {
+      if (!motion.matches || event.pointerType !== 'mouse') return;
+      const position = Math.max(-1, Math.min(1, event.clientY / window.innerHeight * 2 - 1));
+      // At the original size, the maximum travel is 6.48px either way.
+      move(position * 8);
+    }, { passive: true });
+
+    document.documentElement.addEventListener('pointerleave', reset);
+    window.addEventListener('blur', reset);
+    motion.addEventListener('change', reset);
+  }
+
+  const collage = document.querySelector<HTMLElement>('.collage');
+
+  if (collage) {
+    const pieces = [...collage.querySelectorAll<HTMLElement>('[data-scroll-parallax]')];
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const mobile = window.matchMedia('(max-width: 767px)');
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      if (!motion.matches) {
+        pieces.forEach(piece => piece.style.removeProperty('--scroll-y'));
+        return;
+      }
+
+      const bounds = collage.getBoundingClientRect();
+      if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+
+      // Zero at the center of the viewport; bounded travel keeps the collage intact.
+      const progress = (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height) - 0.5;
+      const scale = bounds.width / (mobile.matches ? 400 : 1280) * (mobile.matches ? 0.65 : 1);
+
+      pieces.forEach(piece => {
+        // Positive translation counters normal scrolling, making the video slower.
+        const distance = progress * Number(piece.dataset.scrollParallax) * scale;
+        piece.style.setProperty('--scroll-y', `${distance.toFixed(3)}px`);
+      });
+    };
+
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    motion.addEventListener('change', scheduleUpdate);
+    update();
+  }
+</script>
+
+<style>
+  .collage {
+    --design-width: 1280;
+    container-type: inline-size;
+    width: 100%;
+    max-width: var(--container-7xl);
+    margin-inline: auto;
+    background: var(--black);
+  }
+
+  .collage__canvas {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 1280 / 789;
+    overflow: clip visible;
+  }
+
+  /* Coordinates include the Paper frame's 34px / 53px gutters. */
+  .piece {
+    position: absolute;
+    left: calc(var(--x) * 100% / var(--design-width));
+    top: calc(var(--y) * 100cqw / var(--design-width));
+    width: calc(var(--w) * 100% / var(--design-width));
+    height: calc(var(--h) * 100cqw / var(--design-width));
+    overflow: clip;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
+  .piece--music {
+    --x: 270; --y: 379; --w: 255; --h: 251;
+    background-image: url('/images/collage/img-006.webp');
+  }
+
+  [data-scroll-parallax] {
+    transform: translate3d(0, var(--scroll-y, 0px), 0);
+    will-change: transform;
+  }
+
+  .piece--portrait {
+    --x: 550; --y: 53; --w: 180; --h: 180;
+    top: calc(var(--y) * 100cqw / var(--design-width) + 40px);
+    border-radius: 50%;
+    background-image: url('/images/collage/portrait-poster.jpg');
+    background-size: cover;
+  }
+
+  .piece--portrait iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .piece--headphones {
+    --x: 183; --y: 458; --w: 144; --h: 155;
+    background-image: url('/images/collage/img-005.webp');
+    background-size: cover;
+  }
+
+  .piece--eight {
+    --x: 546; --y: 336; --w: 297; --h: 400;
+    background-image: url('/images/collage/img-001.webp');
+  }
+
+  .piece--phone {
+    --x: 709; --y: 111; --w: 537; --h: 394;
+    background-image: url('/images/collage/img-008.webp');
+    background-size: 103.166%;
+    background-position: 58.824% 24.49%;
+  }
+
+  .piece--eyes {
+    --x: 863.5; --y: 506.75; --w: 104; --h: 81;
+  }
+
+  .piece--eyes img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  [data-eye-pupils] {
+    transform: translate(-7%, var(--pupil-y, 0%));
+    transition: transform 180ms ease-out;
+  }
+
+  .piece--racing {
+    --x: 34; --y: 87.5; --w: 512; --h: 291;
+    background-image: url('/images/collage/img-007.webp');
+    /* Match the supplied asset's aspect ratio without moving its center. */
+    background-size: contain;
+  }
+
+  .piece--hello {
+    --x: 678; --y: 161; --w: 106; --h: 120;
+    background-image: url('/images/collage/img-003.svg');
+  }
+
+  .piece--key {
+    --x: 1069; --y: 120; --w: 103; --h: 101;
+    background-image: url('/images/collage/img-002.webp');
+    background-size: 112.621%;
+    background-position: 46.154% 60%;
+  }
+
+  .piece--petersburg {
+    --x: 465; --y: 225; --w: 291; --h: 110;
+    background-image: url('/images/collage/img-004.svg');
+  }
+
+  @media (max-width: 767px) {
+    .collage {
+      --design-width: 400;
+      max-width: 480px;
+    }
+
+    .collage__canvas { aspect-ratio: 400 / 781; }
+    .piece--desktop { display: none; }
+    .piece--music { --x: 177; --y: 417; --w: 209; --h: 205; }
+    .piece--phone { --x: -15; --y: 169; --w: 413; --h: 304; }
+    .piece--portrait {
+      --x: 208; --y: 40; --w: 180; --h: 180;
+      top: calc(var(--y) * 100cqw / var(--design-width));
+    }
+    .piece--headphones { --x: 103; --y: 429; --w: 144; --h: 155; }
+    .piece--hello {
+      --x: 282; --y: 142; --w: 106; --h: 120;
+      top: calc(var(--y) * 100cqw / var(--design-width) + 18px);
+    }
+    .piece--petersburg {
+      --x: 29; --y: 553; --w: 291; --h: 110;
+      left: calc(var(--x) * 100% / var(--design-width) - 10px);
+      top: calc(var(--y) * 100cqw / var(--design-width) + 18px);
+    }
+    .piece--key { --x: 29; --y: 56; --w: 115; --h: 113; }
+
+    /* The mobile Paper frame places the portrait and headphones over the phone. */
+    .piece--phone { z-index: 1; }
+    .piece--portrait { z-index: 2; transform: none; will-change: auto; }
+    .piece--key { z-index: 2; }
+    .piece--headphones { z-index: 2; }
+    .piece--hello { z-index: 3; }
+    .piece--petersburg { z-index: 3; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-scroll-parallax] { transform: none; will-change: auto; }
+    .piece--portrait iframe { display: none; }
+    [data-eye-pupils] { transform: translate(-7%, 0%); transition: none; }
+  }
+</style>
