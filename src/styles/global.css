@@ -1,0 +1,32 @@
+@font-face {
+  font-family: 'LT Amber Condensed';
+  src: url('/fonts/lt-amber-condensed-demibold.otf') format('opentype');
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: condensed;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--black);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  color: var(--white);
+  font-family: 'Geist Variable', sans-serif;
+}
+
+img { display: block; max-width: 100%; }
+
+::selection { color: var(--white); background: var(--blue); }
