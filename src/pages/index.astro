@@ -2,10 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Collage from '../components/Collage.astro';
+import SearadarCase from '../components/SearadarCase.astro';
 import { home } from '../content/home';
 ---
 
 <BaseLayout lang="en" title={home.en.title} description={home.en.description}>
   <Hero lang="en" />
   <Collage lang="en" />
+  <SearadarCase lang="en" />
 </BaseLayout>

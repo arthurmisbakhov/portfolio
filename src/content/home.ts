@@ -5,6 +5,29 @@ export const contact = {
   resume: 'https://drive.google.com/file/d/1mlVxoP1hclSr9lvZ9MxePMEoz7DCBCBq/view',
 };
 
+export const searadar = {
+  ru: {
+    description: 'Онлайн сервис аренды яхт. Отвечал за весь дизайн в\u00a0продукте, от\u00a0интерфейсов и\u00a0лендингов до\u00a0моушена.',
+    revenue: 'Рост среднего дохода на\u00a0пользователя (ARPU)',
+    engagement: 'Рост вовлечённости пользователей после запуска подборок яхт',
+    viewCase: 'Смотреть кейс',
+    webAlt: 'Страница бронирования яхты SEARADAR',
+    phoneAlt: 'Мобильный сайт SEARADAR с поиском яхт',
+    assistantAlt: 'AI-ассистент SEARADAR для вопросов о бронировании',
+    videoTitle: 'Стеклянный логотип SEARADAR',
+  },
+  en: {
+    description: 'An online yacht charter service. I owned design across the product, from interfaces and landing pages to motion.',
+    revenue: 'Increase in average revenue per user (ARPU)',
+    engagement: 'Increase in user engagement after launching yacht collections',
+    viewCase: 'View case',
+    webAlt: 'SEARADAR yacht booking page',
+    phoneAlt: 'SEARADAR mobile yacht search',
+    assistantAlt: 'SEARADAR AI assistant for booking questions',
+    videoTitle: 'SEARADAR glass logo',
+  },
+} satisfies Record<Locale, Record<'description' | 'revenue' | 'engagement' | 'viewCase' | 'webAlt' | 'phoneAlt' | 'assistantAlt' | 'videoTitle', string>>;
+
 export const home = {
   ru: {
     title: 'Артур Мисбахов — продуктовый дизайнер',
