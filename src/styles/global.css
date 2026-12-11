@@ -25,8 +25,11 @@ body {
   margin: 0;
   color: var(--white);
   font-family: 'Geist Variable', sans-serif;
+  background: var(--black);
 }
 
 img { display: block; max-width: 100%; }
+img[data-loading] { visibility: hidden; }
+iframe, video { background-color: var(--black); color-scheme: dark; }
 
 ::selection { color: var(--white); background: var(--blue); }

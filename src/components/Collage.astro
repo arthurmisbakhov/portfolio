@@ -3,7 +3,7 @@ import type { Locale } from '../content/home';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
-const videoUrl = 'https://kinescope.io/embed/64d1bd61-29a7-4765-b733-2829bfc587ee?autoplay=1&muted=1&loop=1&controls=0';
+const videoUrl = 'https://kinescope.io/64d1bd61-29a7-4765-b733-2829bfc587ee';
 ---
 
 <section class="collage" aria-label={lang === 'ru' ? 'Мои работы и немного обо мне' : 'My work and a little about me'}>
@@ -11,10 +11,10 @@ const videoUrl = 'https://kinescope.io/embed/64d1bd61-29a7-4765-b733-2829bfc587e
     <div class="piece piece--music" aria-hidden="true"></div>
     <div class="piece piece--portrait" data-scroll-parallax="192">
       <iframe
-        src={videoUrl}
+        id="portrait-video"
+        data-background-video={videoUrl}
         title={lang === 'ru' ? 'Видеопортрет Артура' : 'Arthur’s video portrait'}
         allow="autoplay; encrypted-media"
-        loading="lazy"
         tabindex="-1"
         aria-hidden="true"
       ></iframe>
@@ -159,7 +159,10 @@ const videoUrl = 'https://kinescope.io/embed/64d1bd61-29a7-4765-b733-2829bfc587e
     border: 0;
     border-radius: inherit;
     pointer-events: none;
+    opacity: 0;
   }
+
+  .piece--portrait iframe[data-playing] { opacity: 1; }
 
   .piece--headphones {
     --x: 183; --y: 458; --w: 144; --h: 155;

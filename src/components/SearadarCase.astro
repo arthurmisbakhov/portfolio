@@ -1,0 +1,263 @@
+---
+import { searadar, type Locale } from '../content/home';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const copy = searadar[lang];
+const videoUrl = 'https://kinescope.io/7f64fe6f-f565-4b96-ac85-4e0252a46518';
+const posterUrl = 'https://kinescope.io/7f64fe6f-f565-4b96-ac85-4e0252a46518/poster/sm.jpg';
+---
+
+<section id="projects" class="searadar" aria-labelledby="searadar-heading">
+  <div class="searadar__content" data-case-content>
+    <header class="searadar__intro">
+      <h2 id="searadar-heading">
+        <img src="/images/searadar/logo-01.svg" width="168" height="24" alt="SEARADAR" loading="lazy" />
+      </h2>
+      <p>{copy.description}</p>
+    </header>
+
+    <div class="searadar__canvas">
+      <div class="searadar__glass" aria-hidden="true" data-case-video>
+        <img src={posterUrl} alt="" loading="lazy" decoding="async" />
+        <iframe id="searadar-video" data-background-video={videoUrl} data-desktop-only title={copy.videoTitle} allow="autoplay; encrypted-media" tabindex="-1"></iframe>
+      </div>
+      <div class="searadar__web" role="img" aria-label={copy.webAlt}></div>
+      <img class="searadar__assistant" src="/images/searadar/img-010.webp" width="800" height="732" alt={copy.assistantAlt} loading="lazy" decoding="async" />
+      <div class="searadar__metric searadar__metric--engagement">
+        <span class="searadar__value">+20%</span>
+        <p>{copy.engagement}</p>
+      </div>
+      <div class="searadar__metric searadar__metric--revenue">
+        <span class="searadar__value">+10%</span>
+        <p>{copy.revenue}</p>
+      </div>
+      <img class="searadar__phone" src="/images/searadar/img-009.webp" width="530" height="1060" alt={copy.phoneAlt} loading="lazy" decoding="async" />
+    </div>
+  </div>
+  <div class="searadar__cursor" data-case-cursor aria-hidden="true">
+    <span class="searadar__cursor-label">{copy.viewCase}</span>
+  </div>
+</section>
+
+<script>
+  const content = document.querySelector<HTMLElement>('[data-case-content]');
+  const cursor = document.querySelector<HTMLElement>('[data-case-cursor]');
+
+  if (content && cursor) {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let active = false;
+    let frame = 0;
+    let lastTime = 0;
+    let x = 0;
+    let y = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let halfWidth = cursor.offsetWidth / 2;
+    let viewportWidth = window.innerWidth;
+    let viewportHeight = window.innerHeight;
+
+    const paint = () => {
+      cursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+    };
+    const tick = (time: number) => {
+      // Time-based easing feels the same on 60Hz and 120Hz displays.
+      const amount = reducedMotion.matches ? 1 : 1 - Math.exp(-Math.min(time - lastTime, 64) / 80);
+      lastTime = time;
+      x += (targetX - x) * amount;
+      y += (targetY - y) * amount;
+      const settled = Math.abs(targetX - x) < 0.1 && Math.abs(targetY - y) < 0.1;
+      if (settled) { x = targetX; y = targetY; }
+      paint();
+      frame = settled ? 0 : window.requestAnimationFrame(tick);
+    };
+    const hide = () => {
+      if (!active) return;
+      active = false;
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+      delete content.dataset.cursorActive;
+      delete cursor.dataset.visible;
+    };
+    const move = (event: PointerEvent) => {
+      if (!finePointer.matches || event.pointerType !== 'mouse') return;
+      targetX = Math.max(halfWidth + 8, Math.min(viewportWidth - halfWidth - 8, event.clientX));
+      targetY = Math.max(24, Math.min(viewportHeight - 24, event.clientY));
+      if (!active) {
+        // Enter at the pointer, without flying in from the previous position.
+        x = targetX;
+        y = targetY;
+        paint();
+        active = true;
+        content.dataset.cursorActive = '';
+        cursor.dataset.visible = '';
+      }
+      if (reducedMotion.matches) {
+        x = targetX;
+        y = targetY;
+        paint();
+      } else if (!frame) {
+        lastTime = performance.now();
+        frame = window.requestAnimationFrame(tick);
+      }
+    };
+
+    // Measure only when the label or viewport changes, never during pointermove.
+    new ResizeObserver(() => { halfWidth = cursor.offsetWidth / 2; }).observe(cursor);
+    window.addEventListener('resize', () => {
+      viewportWidth = window.innerWidth;
+      viewportHeight = window.innerHeight;
+      hide();
+    });
+    content.addEventListener('pointerenter', move);
+    content.addEventListener('pointermove', move, { passive: true });
+    content.addEventListener('pointerleave', hide);
+    content.addEventListener('pointercancel', hide);
+    window.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('blur', hide);
+    finePointer.addEventListener('change', hide);
+    reducedMotion.addEventListener('change', hide);
+  }
+
+</script>
+
+<style>
+  .searadar {
+    width: 100%;
+    max-width: var(--container-7xl);
+    margin-inline: auto;
+    padding: 50px 10% 100px;
+    background: var(--black);
+  }
+
+  .searadar__content { display: flex; flex-direction: column; gap: 32px; }
+  .searadar__intro { display: flex; flex-direction: column; gap: 12px; width: 524px; max-width: 100%; }
+  h2, p { margin: 0; }
+  h2 { width: 168px; height: 24px; }
+  h2 img { width: 100%; height: 100%; object-fit: contain; }
+  .searadar__intro p { font-size: var(--text-base); line-height: var(--leading-relaxed); }
+
+  .searadar__canvas { container-type: inline-size; position: relative; aspect-ratio: 1024 / 754; isolation: isolate; }
+  .searadar__web, .searadar__assistant, .searadar__phone, .searadar__glass { position: absolute; pointer-events: none; }
+  .searadar__web {
+    left: calc(8 / 1024 * 100%);
+    top: calc(8 / 1024 * 100cqw);
+    width: calc(578 / 1024 * 100%);
+    height: calc(529 / 1024 * 100cqw);
+    background: url('/images/searadar/img-011.webp') 77.5% 72.727% / 106.92% no-repeat;
+  }
+  .searadar__assistant {
+    left: calc(681 / 1024 * 100%);
+    top: calc(17 / 1024 * 100cqw);
+    width: calc(296 / 1024 * 100%);
+    height: auto;
+  }
+  .searadar__phone {
+    right: calc(288 / 1024 * 100%);
+    top: calc(152 / 1024 * 100cqw);
+    width: calc(239 / 1024 * 100%);
+    height: auto;
+    z-index: 1;
+  }
+  .searadar__glass {
+    left: calc(691 / 1024 * 100%);
+    top: calc(312 / 1024 * 100cqw);
+    width: calc(276 / 1024 * 100%);
+    aspect-ratio: 1;
+    overflow: clip;
+    background: var(--black);
+  }
+  .searadar__glass img, .searadar__glass iframe {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 138.043%;
+    max-width: none;
+    height: 138.043%;
+    transform: translate(-50%, -50%);
+    border: 0;
+    object-fit: contain;
+  }
+  .searadar__glass iframe:not([src]) { display: none; }
+  .searadar__glass iframe { opacity: 0; }
+  .searadar__glass iframe[data-playing] { opacity: 1; }
+  .searadar__metric { position: absolute; display: flex; align-items: center; gap: 12px; }
+  .searadar__metric--revenue { left: calc(135 / 1024 * 100%); top: calc(571 / 1024 * 100cqw); }
+  .searadar__metric--engagement { left: calc(399 / 1024 * 100%); top: calc(671 / 1024 * 100cqw); }
+  .searadar__value {
+    flex-shrink: 0;
+    font-family: var(--lt-amber-condensed), sans-serif;
+    font-size: clamp(36px, 4.6875cqw, 48px);
+    font-weight: var(--font-weight-semibold);
+    font-stretch: condensed;
+    line-height: var(--leading-tight);
+    white-space: nowrap;
+  }
+  .searadar__metric p { font-size: clamp(14px, 1.5625cqw, 16px); line-height: var(--leading-normal); }
+  .searadar__metric--revenue p { width: 201px; }
+  .searadar__metric--engagement p { width: 307px; }
+
+  .searadar__cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 10;
+    pointer-events: none;
+    visibility: hidden;
+    transform: translate3d(-200px, -200px, 0) translate(-50%, -50%);
+    transition: visibility 0s linear 180ms;
+    will-change: transform;
+  }
+  .searadar__cursor-label {
+    display: block;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: var(--white);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 12%), 0 8px 24px rgb(0 0 0 / 18%);
+    color: var(--black);
+    font-size: var(--text-base);
+    line-height: 24px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: scale(0.82);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .searadar__content[data-cursor-active] { cursor: none; }
+    .searadar__cursor[data-visible] { visibility: visible; transition-delay: 0s; }
+    .searadar__cursor[data-visible] .searadar__cursor-label { opacity: 1; transform: scale(1); }
+  }
+
+  @media (min-width: 1280px) { .searadar { padding-inline: 128px; } }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .searadar { padding-inline: 6%; }
+    .searadar__metric { gap: 8px; }
+    .searadar__metric--revenue p { width: 170px; }
+    .searadar__metric--engagement p { width: 245px; }
+  }
+  @media (max-width: 767px) {
+    .searadar { max-width: 480px; padding: 40px 12px; overflow: clip; }
+    .searadar__intro { width: 100%; }
+    .searadar__canvas { aspect-ratio: 376 / 666; }
+    .searadar__assistant, .searadar__glass { display: none; }
+    .searadar__web { left: 0; top: 0; width: 100%; height: calc(345 / 376 * 100cqw); }
+    .searadar__phone { right: calc(4 / 376 * 100%); top: calc(98 / 376 * 100cqw); width: calc(184 / 376 * 100%); }
+    .searadar__metric { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .searadar__metric--revenue { left: 0; top: calc(375 / 376 * 100cqw); }
+    .searadar__metric--engagement { left: calc(82 / 376 * 100%); top: calc(520 / 376 * 100cqw); right: 0; }
+    .searadar__value { font-size: var(--text-6xl); }
+    .searadar__metric p { font-size: var(--text-base); max-width: 100%; }
+    .searadar__metric--revenue p { width: 201px; max-width: 52cqw; }
+    .searadar__metric--engagement p { width: 307px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .searadar__glass iframe { display: none; }
+    .searadar__cursor, .searadar__cursor-label { transition: none; }
+    .searadar__cursor-label { transform: none; }
+  }
+  @media (max-width: 374px) {
+    .searadar__canvas { aspect-ratio: 376 / 738; }
+    .searadar__metric--engagement { top: calc(520 / 376 * 100cqw + 56px); }
+  }
+</style>
