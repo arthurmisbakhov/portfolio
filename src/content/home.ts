@@ -47,16 +47,16 @@ export const searadar = {
 
 export const home = {
   ru: {
-    title: 'Артур Мисбахов — продуктовый дизайнер',
-    description: 'Продуктовый дизайнер с опытом 5+ лет. Интерфейсы, сложные сценарии и функциональные продукты.',
+    title: 'Артур Мисбахов',
+    description: 'Продуктовый дизайнер с опытом 5+ лет. Продумываю сложные сценарии, проектирую интерфейсы и использую ИИ, чтобы превращать дизайн в функциональные продукты.',
     heading: 'Продуктовый дизайнер с\u00a0опытом 5+ лет. Продумываю сложные сценарии, проектирую интерфейсы и\u00a0использую ИИ, чтобы превращать дизайн в\u00a0функциональные продукты.',
     industries: 'TravelTech, Saas, AI, B2B, B2C',
     telegram: 'Написать в Telegram',
     resume: 'Резюме',
   },
   en: {
-    title: 'Arthur Misbakhov — Product Designer',
-    description: 'Product designer with 5+ years of experience. Interfaces, complex user flows, and functional products.',
+    title: 'Arthur Misbakhov',
+    description: 'Product designer with 5+ years of experience. I think through complex user flows, design interfaces, and use AI to turn designs into functional products.',
     heading: 'Product designer with 5+ years of experience. I think through complex user flows, design interfaces, and use AI to turn designs into functional products.',
     industries: 'TravelTech, Saas, AI, B2B, B2C',
     telegram: 'Message on Telegram',
