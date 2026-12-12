@@ -15,6 +15,7 @@ const { label } = Astro.props;
     if (!cursor) return;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const summaryPopup = document.getElementById('summary-popup');
     let active = false;
     let frame = 0;
     let lastTime = 0;
@@ -49,6 +50,7 @@ const { label } = Astro.props;
       delete cursor.dataset.visible;
     };
     const move = (event: PointerEvent) => {
+      if (summaryPopup?.matches(':popover-open')) { hide(); return; }
       if (!finePointer.matches || event.pointerType !== 'mouse') return;
       targetX = Math.max(halfWidth + 8, Math.min(viewportWidth - halfWidth - 8, event.clientX));
       targetY = Math.max(24, Math.min(viewportHeight - 24, event.clientY));
@@ -86,6 +88,9 @@ const { label } = Astro.props;
     window.addEventListener('blur', hide);
     finePointer.addEventListener('change', hide);
     reducedMotion.addEventListener('change', hide);
+    summaryPopup?.addEventListener('beforetoggle', (event) => {
+      if ((event as ToggleEvent).newState === 'open') hide();
+    });
   });
 </script>
 

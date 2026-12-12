@@ -1,0 +1,226 @@
+---
+import { home, type Locale } from '../content/home';
+import { summaryPlaceholder } from '../content/summary-placeholder';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const blurSteps = [1, 2, 4, 8, 16, 32];
+---
+
+<div class="nav-backdrop" data-nav-backdrop aria-hidden="true">
+  {blurSteps.map((blur, index) => (
+    <div class="nav-backdrop__blur" style={`--blur: ${blur}px; --start: ${index * 12.5}%; --end: ${(index + 2) * 12.5}%`}></div>
+  ))}
+</div>
+
+<div class="summary-scrim" aria-hidden="true"></div>
+
+<div class="bottom-nav" data-bottom-nav>
+  <nav class="bottom-nav__items" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
+    <span class="bottom-nav__indicator" aria-hidden="true"></span>
+    <button class="bottom-nav__item bottom-nav__summary" type="button" popovertarget="summary-popup" aria-expanded="false" aria-controls="summary-popup">
+      <span class="bottom-nav__glow" data-summary-glow aria-hidden="true"></span>
+      <span class="bottom-nav__avatars" aria-hidden="true">
+        <span class="bottom-nav__orb"><img src="/icons/summary-sparkles.svg" width="20" height="20" alt="" /></span>
+        <img class="bottom-nav__portrait" src="/images/navigation/portrait.webp" width="32" height="32" alt="" />
+      </span>
+      <span class="bottom-nav__summary-label">Summury</span>
+    </button>
+    <a class="bottom-nav__item" href="#projects" data-nav-section="projects">Projects</a>
+    <a class="bottom-nav__item" href="#about" data-nav-section="about">About</a>
+    <button class="bottom-nav__item" type="button">Contact</button>
+  </nav>
+</div>
+
+<section class="summary-popup" id="summary-popup" popover="auto" aria-label={lang === 'ru' ? 'Обо мне — кратко' : 'About me — summary'}>
+  <div class="summary-popup__content">
+    <p>{home[lang].heading}</p>
+    {summaryPlaceholder(lang).map(paragraph => <p>{paragraph}</p>)}
+  </div>
+</section>
+
+<script>
+  import '../scripts/bottom-nav';
+</script>
+
+<style>
+  .summary-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: color-mix(in oklab, var(--black) 50%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+
+  :global(body:has(#summary-popup:popover-open)) .summary-scrim {
+    opacity: 1;
+    pointer-events: auto;
+    cursor: default;
+  }
+
+  .nav-backdrop {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    height: calc(100px + env(safe-area-inset-bottom, 0px));
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 240ms;
+  }
+
+  .nav-backdrop[data-visible] { visibility: visible; }
+
+  .nav-backdrop__blur {
+    position: absolute;
+    inset: 0;
+    -webkit-backdrop-filter: blur(var(--blur));
+    backdrop-filter: blur(var(--blur));
+    -webkit-mask-image: linear-gradient(to bottom, transparent var(--start), black var(--end));
+    mask-image: linear-gradient(to bottom, transparent var(--start), black var(--end));
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .nav-backdrop[data-visible] .nav-backdrop__blur { opacity: 1; }
+
+  .bottom-nav {
+    position: fixed;
+    z-index: 21;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 16px);
+  }
+
+  .bottom-nav__items {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: max-content;
+    max-width: 100%;
+    padding: 4px;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--gray-100) 80%, transparent);
+    box-shadow: inset 0 .5px .5px #fff9, inset 0 0 8px 1px #fff3;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .bottom-nav__indicator {
+    position: absolute;
+    inset: 4px auto 4px 0;
+    width: var(--active-width, 0px);
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--white) 20%, transparent);
+    transform: translateX(var(--active-x, 0px));
+    opacity: 0;
+    transition: transform 420ms cubic-bezier(.22, 1, .36, 1), width 420ms cubic-bezier(.22, 1, .36, 1), opacity 180ms ease;
+  }
+
+  .bottom-nav[data-active]:not([data-active='summary']) .bottom-nav__indicator { opacity: 1; }
+
+  .bottom-nav__item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: 48px;
+    padding: 16px 12px;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--white);
+    font-family: var(--geist), 'Geist Variable', sans-serif;
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-normal);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bottom-nav__item[aria-disabled='true'] { cursor: default; }
+  .bottom-nav__item:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+  .bottom-nav__summary { gap: 6px; padding: 8px 12px 8px 8px; overflow: clip; }
+  .bottom-nav__glow {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    border-radius: inherit;
+    background: oklch(27.4% .136 290.2) url('/images/navigation/summary-glow.webp') center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .bottom-nav__glow[data-shader-ready] { background-image: none; }
+  .bottom-nav__avatars { position: relative; display: flex; align-items: center; flex-shrink: 0; }
+  .bottom-nav__orb {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(in oklab 180deg, #ff18f6 0%, 16.1%, #00bfff 46.68%, 80.53%, #7300ff 100%);
+  }
+  .bottom-nav__portrait { width: 32px; height: 32px; flex-shrink: 0; margin-left: -12px; border-radius: 50%; object-fit: contain; }
+  .bottom-nav__summary-label { position: relative; }
+
+  .summary-popup {
+    position: fixed;
+    inset: 100px auto auto 50%;
+    width: min(501px, calc(100% - 32px));
+    height: calc(100dvh - 184px - env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: var(--radius-3xl);
+    background: color-mix(in oklab, var(--gray-100) 80%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    color: var(--white);
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(.98);
+    transform-origin: center bottom;
+    transition: opacity 180ms ease, transform 300ms cubic-bezier(.22, 1, .36, 1), display 300ms allow-discrete, overlay 300ms allow-discrete;
+  }
+
+  .summary-popup:popover-open { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  .summary-popup::backdrop { background: transparent; }
+  .summary-popup__content { height: 100%; overflow: auto; overscroll-behavior: contain; padding: 20px; border-radius: inherit; }
+  .summary-popup p { margin: 0; font-size: var(--text-base); line-height: var(--leading-normal); }
+  .summary-popup p + p { margin-top: 16px; }
+
+  @starting-style {
+    .summary-popup:popover-open { opacity: 0; transform: translate(-50%, 10px) scale(.98); }
+  }
+
+  @media (max-width: 439px) {
+    .bottom-nav__item { padding-inline: 8px; font-size: var(--text-sm); }
+    .bottom-nav__summary { gap: 4px; padding-left: 6px; }
+    .bottom-nav__orb, .bottom-nav__portrait { width: 28px; height: 28px; }
+    .bottom-nav__portrait { margin-left: -10px; }
+    .bottom-nav__orb img { width: 18px; height: 18px; }
+  }
+
+  @media (max-width: 374px) {
+    .bottom-nav__items { gap: 2px; }
+    .bottom-nav__item { padding-inline: 4px; }
+    .bottom-nav__summary { padding-inline: 6px; }
+    .bottom-nav__orb, .bottom-nav__portrait { width: 24px; height: 24px; }
+    .bottom-nav__orb img { width: 16px; height: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bottom-nav__indicator, .summary-popup, .summary-scrim, .nav-backdrop, .nav-backdrop__blur { transition: none; }
+  }
+</style>
