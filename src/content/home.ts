@@ -5,6 +5,23 @@ export const contact = {
   resume: 'https://drive.google.com/file/d/1mlVxoP1hclSr9lvZ9MxePMEoz7DCBCBq/view',
 };
 
+export const apphud = {
+  ru: {
+    description: 'Платформа аналитики и управления подписками для мобильных приложений. Редизайн сайта, его разработка на Framer, дизайн иллюстраций и Lottie-анимаций.',
+    comingSoon: 'Скоро',
+    webAlt: 'Сайт Apphud — платформа монетизации мобильных приложений',
+    phoneAlt: 'Экран подписки мобильного приложения с пробным периодом',
+    videoTitle: 'Анимация логотипа Apphud',
+  },
+  en: {
+    description: 'An analytics and subscription management platform for mobile apps. Website redesign and development in Framer, illustrations, and Lottie animations.',
+    comingSoon: 'Coming soon',
+    webAlt: 'Apphud website — mobile app monetization platform',
+    phoneAlt: 'Mobile app subscription screen with a free trial',
+    videoTitle: 'Apphud logo animation',
+  },
+} satisfies Record<Locale, Record<'description' | 'comingSoon' | 'webAlt' | 'phoneAlt' | 'videoTitle', string>>;
+
 export const searadar = {
   ru: {
     description: 'Онлайн сервис аренды яхт. Отвечал за весь дизайн в\u00a0продукте, от\u00a0интерфейсов и\u00a0лендингов до\u00a0моушена.',
