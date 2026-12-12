@@ -1,5 +1,6 @@
 ---
 import { searadar, type Locale } from '../content/home';
+import CaseCursor from './CaseCursor.astro';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -35,92 +36,8 @@ const posterUrl = 'https://kinescope.io/7f64fe6f-f565-4b96-ac85-4e0252a46518/pos
       <img class="searadar__phone" src="/images/searadar/img-009.webp" width="530" height="1060" alt={copy.phoneAlt} loading="lazy" decoding="async" />
     </div>
   </div>
-  <div class="searadar__cursor" data-case-cursor aria-hidden="true">
-    <span class="searadar__cursor-label">{copy.viewCase}</span>
-  </div>
+  <CaseCursor label={copy.viewCase} />
 </section>
-
-<script>
-  const content = document.querySelector<HTMLElement>('[data-case-content]');
-  const cursor = document.querySelector<HTMLElement>('[data-case-cursor]');
-
-  if (content && cursor) {
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let active = false;
-    let frame = 0;
-    let lastTime = 0;
-    let x = 0;
-    let y = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let halfWidth = cursor.offsetWidth / 2;
-    let viewportWidth = window.innerWidth;
-    let viewportHeight = window.innerHeight;
-
-    const paint = () => {
-      cursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-    };
-    const tick = (time: number) => {
-      // Time-based easing feels the same on 60Hz and 120Hz displays.
-      const amount = reducedMotion.matches ? 1 : 1 - Math.exp(-Math.min(time - lastTime, 64) / 80);
-      lastTime = time;
-      x += (targetX - x) * amount;
-      y += (targetY - y) * amount;
-      const settled = Math.abs(targetX - x) < 0.1 && Math.abs(targetY - y) < 0.1;
-      if (settled) { x = targetX; y = targetY; }
-      paint();
-      frame = settled ? 0 : window.requestAnimationFrame(tick);
-    };
-    const hide = () => {
-      if (!active) return;
-      active = false;
-      window.cancelAnimationFrame(frame);
-      frame = 0;
-      delete content.dataset.cursorActive;
-      delete cursor.dataset.visible;
-    };
-    const move = (event: PointerEvent) => {
-      if (!finePointer.matches || event.pointerType !== 'mouse') return;
-      targetX = Math.max(halfWidth + 8, Math.min(viewportWidth - halfWidth - 8, event.clientX));
-      targetY = Math.max(24, Math.min(viewportHeight - 24, event.clientY));
-      if (!active) {
-        // Enter at the pointer, without flying in from the previous position.
-        x = targetX;
-        y = targetY;
-        paint();
-        active = true;
-        content.dataset.cursorActive = '';
-        cursor.dataset.visible = '';
-      }
-      if (reducedMotion.matches) {
-        x = targetX;
-        y = targetY;
-        paint();
-      } else if (!frame) {
-        lastTime = performance.now();
-        frame = window.requestAnimationFrame(tick);
-      }
-    };
-
-    // Measure only when the label or viewport changes, never during pointermove.
-    new ResizeObserver(() => { halfWidth = cursor.offsetWidth / 2; }).observe(cursor);
-    window.addEventListener('resize', () => {
-      viewportWidth = window.innerWidth;
-      viewportHeight = window.innerHeight;
-      hide();
-    });
-    content.addEventListener('pointerenter', move);
-    content.addEventListener('pointermove', move, { passive: true });
-    content.addEventListener('pointerleave', hide);
-    content.addEventListener('pointercancel', hide);
-    window.addEventListener('scroll', hide, { passive: true });
-    window.addEventListener('blur', hide);
-    finePointer.addEventListener('change', hide);
-    reducedMotion.addEventListener('change', hide);
-  }
-
-</script>
 
 <style>
   .searadar {
@@ -198,37 +115,6 @@ const posterUrl = 'https://kinescope.io/7f64fe6f-f565-4b96-ac85-4e0252a46518/pos
   .searadar__metric--revenue p { width: 201px; }
   .searadar__metric--engagement p { width: 307px; }
 
-  .searadar__cursor {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 10;
-    pointer-events: none;
-    visibility: hidden;
-    transform: translate3d(-200px, -200px, 0) translate(-50%, -50%);
-    transition: visibility 0s linear 180ms;
-    will-change: transform;
-  }
-  .searadar__cursor-label {
-    display: block;
-    padding: 4px 10px;
-    border-radius: 9999px;
-    background: var(--white);
-    box-shadow: 0 2px 6px rgb(0 0 0 / 12%), 0 8px 24px rgb(0 0 0 / 18%);
-    color: var(--black);
-    font-size: var(--text-base);
-    line-height: 24px;
-    white-space: nowrap;
-    opacity: 0;
-    transform: scale(0.82);
-    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .searadar__content[data-cursor-active] { cursor: none; }
-    .searadar__cursor[data-visible] { visibility: visible; transition-delay: 0s; }
-    .searadar__cursor[data-visible] .searadar__cursor-label { opacity: 1; transform: scale(1); }
-  }
-
   @media (min-width: 1280px) { .searadar { padding-inline: 128px; } }
   @media (min-width: 768px) and (max-width: 1023px) {
     .searadar { padding-inline: 6%; }
@@ -253,8 +139,6 @@ const posterUrl = 'https://kinescope.io/7f64fe6f-f565-4b96-ac85-4e0252a46518/pos
   }
   @media (prefers-reduced-motion: reduce) {
     .searadar__glass iframe { display: none; }
-    .searadar__cursor, .searadar__cursor-label { transition: none; }
-    .searadar__cursor-label { transform: none; }
   }
   @media (max-width: 374px) {
     .searadar__canvas { aspect-ratio: 376 / 738; }

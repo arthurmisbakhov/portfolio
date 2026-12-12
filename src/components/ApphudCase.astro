@@ -1,0 +1,120 @@
+---
+import { apphud, type Locale } from '../content/home';
+import CaseCursor from './CaseCursor.astro';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const copy = apphud[lang];
+const videoUrl = 'https://kinescope.io/embed/3sQd9M5DxccKk18jRUFZ8D';
+const posterUrl = 'https://kinescope.io/3sQd9M5DxccKk18jRUFZ8D/poster/sm.jpg';
+---
+
+<section id="apphud" class="apphud" aria-labelledby="apphud-heading">
+  <div class="apphud__content" data-case-content>
+    <header class="apphud__intro">
+      <h2 id="apphud-heading">
+        <img src="/images/apphud/apphud-logo.svg" width="143" height="32" alt="Apphud" loading="lazy" />
+      </h2>
+      <p>{copy.description}</p>
+    </header>
+
+    <div class="apphud__canvas">
+      <img class="apphud__api" src="/images/apphud/img-017.svg" width="672" height="323" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <img class="apphud__subscriptions" src="/images/apphud/img-15.svg" width="399" height="191" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <img class="apphud__web" src="/images/apphud/img-013.webp" width="852" height="568" alt={copy.webAlt} loading="lazy" decoding="async" />
+      <img class="apphud__code" src="/images/apphud/img-014.svg" width="412" height="253" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <img class="apphud__phone" src="/images/apphud/img-012.webp" width="530" height="1060" alt={copy.phoneAlt} loading="lazy" decoding="async" />
+      <div class="apphud__video" aria-hidden="true">
+        <div class="apphud__video-ratio">
+          <img src={posterUrl} alt="" loading="lazy" decoding="async" />
+          <iframe id="apphud-video" data-background-video={videoUrl} data-desktop-only title={copy.videoTitle} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock" allowfullscreen tabindex="-1"></iframe>
+        </div>
+      </div>
+      <div class="apphud__test" aria-hidden="true">
+        <img src="/images/apphud/img-016.svg" width="322" height="173" alt="" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </div>
+  <CaseCursor label={copy.comingSoon} />
+</section>
+
+<style>
+  .apphud {
+    width: 100%;
+    max-width: var(--container-7xl);
+    margin-inline: auto;
+    padding: 50px 10% 100px;
+    background: var(--black);
+  }
+
+  .apphud__content { display: flex; flex-direction: column; gap: 32px; }
+  .apphud__intro { display: flex; flex-direction: column; gap: 12px; width: 524px; max-width: 100%; }
+  h2, p { margin: 0; }
+  h2 { width: 107.25px; height: 24px; }
+  h2 img { width: 100%; height: 100%; object-fit: contain; }
+  .apphud__intro p { font-size: var(--text-base); line-height: var(--leading-relaxed); }
+
+  .apphud__canvas { container-type: inline-size; position: relative; aspect-ratio: 1024 / 754; isolation: isolate; }
+  .apphud__canvas > * { position: absolute; pointer-events: none; }
+  .apphud__canvas > img { height: auto; }
+  .apphud__api {
+    left: calc(382 / 1024 * 100%);
+    top: calc(377 / 1024 * 100cqw);
+    width: calc(380.751 / 1024 * 100%);
+  }
+  .apphud__subscriptions {
+    left: calc(8 / 1024 * 100%);
+    top: calc(6 / 1024 * 100cqw);
+    width: calc(399 / 1024 * 100%);
+  }
+  .apphud__web { left: calc(331 / 1024 * 100%); top: 0; width: calc(570 / 1024 * 100%); }
+  .apphud__code { left: 0; top: calc(310 / 1024 * 100cqw); width: calc(331 / 1024 * 100%); }
+  .apphud__phone {
+    left: calc(170 / 1024 * 100%);
+    top: calc(175 / 1024 * 100cqw);
+    width: calc(250 / 1024 * 100%);
+  }
+  .apphud__video {
+    z-index: -1;
+    left: calc(665 / 1024 * 100%);
+    top: calc(467 / 1024 * 100cqw);
+    width: calc(276 / 1024 * 100%);
+  }
+  .apphud__video-ratio { position: relative; width: 100%; padding-top: 89.78%; overflow: clip; background: var(--black); }
+  .apphud__video img, .apphud__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; }
+  .apphud__video iframe:not([src]) { display: none; }
+  .apphud__video iframe { opacity: 0; }
+  .apphud__video iframe[data-playing] { opacity: 1; }
+  .apphud__test {
+    right: 0;
+    top: calc(288 / 1024 * 100cqw);
+    width: calc(270 / 1024 * 100%);
+  }
+  .apphud__test img { width: 100%; height: auto; }
+
+  @media (min-width: 1280px) { .apphud { padding-inline: 128px; } }
+  @media (min-width: 768px) and (max-width: 1023px) { .apphud { padding-inline: 6%; } }
+  @media (max-width: 767px) {
+    .apphud { max-width: 480px; padding: 40px 12px; overflow: clip; }
+    .apphud__intro { width: 100%; }
+    .apphud__canvas { aspect-ratio: 376 / 547; }
+    .apphud__api, .apphud__test, .apphud__video { display: none; }
+    .apphud__web { left: 0; top: 0; width: 100%; }
+    .apphud__subscriptions {
+      left: calc(-42 / 376 * 100%);
+      top: calc(244 / 376 * 100cqw);
+      width: calc(282 / 376 * 100%);
+    }
+    .apphud__code {
+      left: calc(68 / 376 * 100%);
+      top: calc(379 / 376 * 100cqw);
+      width: calc(221.498 / 376 * 100%);
+    }
+    .apphud__phone {
+      left: calc(174 / 376 * 100%);
+      top: calc(80 / 376 * 100cqw);
+      width: calc(194 / 376 * 100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .apphud__video iframe { display: none; } }
+</style>

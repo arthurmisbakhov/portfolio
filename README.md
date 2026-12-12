@@ -1,6 +1,6 @@
 # Arthur Misbakhov — portfolio
 
-Static Astro site. Implements the hero, responsive collage, and SEARADAR case section from Paper.
+Static Astro site. Implements the hero, responsive collage, and SEARADAR and Apphud case sections from Paper.
 
 ```sh
 npm install
@@ -45,3 +45,13 @@ On devices with a mouse, a white “View case” / “Смотреть кейс�
 The glass logo embeds the supplied [Kinescope video](https://kinescope.io/gJpPbYfZVP2cpEYavarWmy), muted and looping without controls. It loads near the viewport on desktop and pauses offscreen. Mobile and reduced-motion settings prevent initial player loading; changing those settings pauses an existing player and hides it behind its poster. The video and poster require a network connection.
 
 `src/scripts/background-video.ts` uses Kinescope's IFrame API for both videos. Frames stay transparent over their posters until the player reports actual playback, preventing the player's initial blank document from flashing white. Frames and video containers have black backgrounds; images being loaded are hidden until decoding completes. Transparent image layers keep their transparency after loading. The SEARADAR SVG viewBox is trimmed to its artwork bounds so the wordmark aligns with the description.
+
+## Apphud case
+
+`src/components/ApphudCase.astro` follows the [desktop](https://app.paper.design/file/01M9H0KHBQSMEKHHN1RC18EVG6/Pa1/a35) and [mobile](https://app.paper.design/file/01M9H0KHBQSMEKHHN1RC18EVG6/Pa1/a1U) Apphud frames. It follows SEARADAR on both language routes. The supplied assets are in `public/images/apphud/`; localized copy is in `src/content/home.ts`. Both layouts use the Apphud description; the mobile design's leftover yacht description is corrected.
+
+The desktop uses a 1024 × 754 composition, 128px side gutters at the 1280px reference width, and 50px top / 100px bottom padding. Below 768px it switches to the 376 × 547 composition with 12px gutters and 40px vertical padding. The API key, A/B test card, and logo video are hidden; the website, phone, subscription graph, and code are repositioned and scaled to match the mobile frame. The A/B test illustration is scaled proportionally to fit its frame and is shown in full.
+
+The logo uses the supplied [Kinescope embed](https://kinescope.io/embed/3sQd9M5DxccKk18jRUFZ8D), with its 89.78% responsive height, muted looping playback, and no controls. The shared background-video loader starts it near the viewport, pauses it offscreen, and keeps its poster visible until actual playback. Mobile and reduced-motion settings prevent initial playback. The embed and poster require a network connection.
+
+`src/components/CaseCursor.astro` now shares the existing cursor behavior between both cases. Apphud displays “Скоро” / “Coming soon” throughout the content area, including the non-interactive video. SEARADAR keeps its existing label. Each cursor hides on exit, scrolling, and blur; touch input does not activate it, and reduced motion removes easing and transitions. Apphud has no navigation while its case is unavailable.
