@@ -1,6 +1,7 @@
 ---
 import { home, type Locale } from '../content/home';
 import { summaryPlaceholder } from '../content/summary-placeholder';
+import AiAvatar from './AiAvatar.astro';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -20,11 +21,8 @@ const blurSteps = [1, 2, 4, 8, 16, 32];
     <span class="bottom-nav__indicator" aria-hidden="true"></span>
     <button class="bottom-nav__item bottom-nav__summary" type="button" popovertarget="summary-popup" aria-expanded="false" aria-controls="summary-popup">
       <span class="bottom-nav__glow" data-summary-glow aria-hidden="true"></span>
-      <span class="bottom-nav__avatars" aria-hidden="true">
-        <span class="bottom-nav__orb"><img src="/icons/summary-sparkles.svg" width="20" height="20" alt="" /></span>
-        <img class="bottom-nav__portrait" src="/images/navigation/portrait.webp" width="32" height="32" alt="" />
-      </span>
-      <span class="bottom-nav__summary-label">Summury</span>
+      <span class="bottom-nav__avatar"><AiAvatar /></span>
+      <span class="bottom-nav__summary-label">Ask AI</span>
     </button>
     <a class="bottom-nav__item" href="#projects" data-nav-section="projects">Projects</a>
     <a class="bottom-nav__item" href="#about" data-nav-section="about">About</a>
@@ -149,7 +147,7 @@ const blurSteps = [1, 2, 4, 8, 16, 32];
 
   .bottom-nav__item[aria-disabled='true'] { cursor: default; }
   .bottom-nav__item:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
-  .bottom-nav__summary { gap: 6px; padding: 8px 12px 8px 8px; overflow: clip; }
+  .bottom-nav__summary { gap: 4px; padding: 8px 14px 8px 10px; overflow: clip; }
   .bottom-nav__glow {
     position: absolute;
     inset: 0;
@@ -159,19 +157,7 @@ const blurSteps = [1, 2, 4, 8, 16, 32];
     pointer-events: none;
   }
   .bottom-nav__glow[data-shader-ready] { background-image: none; }
-  .bottom-nav__avatars { position: relative; display: flex; align-items: center; flex-shrink: 0; }
-  .bottom-nav__orb {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: linear-gradient(in oklab 180deg, #ff18f6 0%, 16.1%, #00bfff 46.68%, 80.53%, #7300ff 100%);
-  }
-  .bottom-nav__portrait { width: 32px; height: 32px; flex-shrink: 0; margin-left: -12px; border-radius: 50%; object-fit: contain; }
+  .bottom-nav__avatar { position: relative; display: flex; align-items: center; flex-shrink: 0; transform: translateY(-2px); }
   .bottom-nav__summary-label { position: relative; }
 
   .summary-popup {
@@ -206,18 +192,13 @@ const blurSteps = [1, 2, 4, 8, 16, 32];
 
   @media (max-width: 439px) {
     .bottom-nav__item { padding-inline: 8px; font-size: var(--text-sm); }
-    .bottom-nav__summary { gap: 4px; padding-left: 6px; }
-    .bottom-nav__orb, .bottom-nav__portrait { width: 28px; height: 28px; }
-    .bottom-nav__portrait { margin-left: -10px; }
-    .bottom-nav__orb img { width: 18px; height: 18px; }
+    .bottom-nav__summary { gap: 2px; padding-inline: 8px 10px; }
   }
 
   @media (max-width: 374px) {
     .bottom-nav__items { gap: 2px; }
     .bottom-nav__item { padding-inline: 4px; }
-    .bottom-nav__summary { padding-inline: 6px; }
-    .bottom-nav__orb, .bottom-nav__portrait { width: 24px; height: 24px; }
-    .bottom-nav__orb img { width: 16px; height: 16px; }
+    .bottom-nav__summary { padding-inline: 8px; }
   }
 
   @media (prefers-reduced-motion: reduce) {

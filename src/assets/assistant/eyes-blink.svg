@@ -1,0 +1,123 @@
+<svg width="153" height="208" viewBox="0 0 153 208" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+svg { overflow: visible; }
+@keyframes kf_eyes_blink_2_spatial_transform_0 {
+  0% {
+    animation-timing-function: ease-in-out;
+    transform: translateY(-49px) translateX(0px) translateY(0px);
+  }
+  50% {
+    animation-timing-function: ease-in-out;
+    transform: translateY(-49px) translateX(0px) translateY(-6px);
+  }
+  100% {
+    transform: translateY(-49px) translateX(0px) translateY(0px);
+  }
+}
+#eyes_blink_2_spatial {
+  transform-origin: 0 0;
+  animation: kf_eyes_blink_2_spatial_transform_0 2s linear infinite;
+}
+@keyframes kf_Ellipse_762_transform_0 {
+  0% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    transform: translateX(37.485px) translateY(0.897px) translate(14.649px, 22.061px) rotate(0rad) scaleX(1) scaleY(1) translate(-14.649px, -22.061px) rotate(-0.007rad) scaleX(1) scaleY(1);
+  }
+  5% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    transform: translateX(37.485px) translateY(0.897px) translate(14.649px, 22.061px) rotate(-0.087rad) scaleX(1) scaleY(0.35) translate(-14.649px, -22.061px) rotate(-0.007rad) scaleX(1) scaleY(1);
+  }
+  7.5% {
+    transform: translateX(37.485px) translateY(0.897px) translate(14.649px, 22.061px) rotate(0rad) scaleX(1) scaleY(1) translate(-14.649px, -22.061px) rotate(-0.007rad) scaleX(1) scaleY(1);
+  }
+  10% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    transform: translateX(37.485px) translateY(0.897px) translate(14.649px, 22.061px) rotate(0rad) scaleX(1) scaleY(1) translate(-14.649px, -22.061px) rotate(-0.007rad) scaleX(1) scaleY(1);
+  }
+  15% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    transform: translateX(37.485px) translateY(0.897px) translate(14.649px, 22.061px) rotate(-0.087rad) scaleX(1) scaleY(0.35) translate(-14.649px, -22.061px) rotate(-0.007rad) scaleX(1) scaleY(1);
+  }
+  17.5% {
+    transform: translateX(37.485px) translateY(0.897px) translate(14.649px, 22.061px) rotate(0rad) scaleX(1) scaleY(1) translate(-14.649px, -22.061px) rotate(-0.007rad) scaleX(1) scaleY(1);
+  }
+  100% {
+    transform: translateX(37.485px) translateY(0.897px) translate(14.649px, 22.061px) rotate(0rad) scaleX(1) scaleY(1) translate(-14.649px, -22.061px) rotate(-0.007rad) scaleX(1) scaleY(1);
+  }
+}
+#Ellipse_762 {
+  transform-origin: 0 0;
+  animation: kf_Ellipse_762_transform_0 2s linear infinite;
+}
+@keyframes kf_Ellipse_763_transform_0 {
+  0% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    transform: translateX(-2.052px) translateY(6.197px) translate(16.696px, 21.629px) rotate(0rad) scaleX(1) scaleY(1) translate(-16.696px, -21.629px) rotate(-0.082rad) scaleX(1) scaleY(1);
+  }
+  5% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    transform: translateX(-2.052px) translateY(6.197px) translate(16.696px, 21.629px) rotate(-0.087rad) scaleX(1) scaleY(0.35) translate(-16.696px, -21.629px) rotate(-0.082rad) scaleX(1) scaleY(1);
+  }
+  7.5% {
+    transform: translateX(-2.052px) translateY(6.197px) translate(16.696px, 21.629px) rotate(0rad) scaleX(1) scaleY(1) translate(-16.696px, -21.629px) rotate(-0.082rad) scaleX(1) scaleY(1);
+  }
+  10% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    transform: translateX(-2.052px) translateY(6.197px) translate(16.696px, 21.629px) rotate(0rad) scaleX(1) scaleY(1) translate(-16.696px, -21.629px) rotate(-0.082rad) scaleX(1) scaleY(1);
+  }
+  15% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    transform: translateX(-2.052px) translateY(6.197px) translate(16.696px, 21.629px) rotate(-0.087rad) scaleX(1) scaleY(0.35) translate(-16.696px, -21.629px) rotate(-0.082rad) scaleX(1) scaleY(1);
+  }
+  17.5% {
+    transform: translateX(-2.052px) translateY(6.197px) translate(16.696px, 21.629px) rotate(0rad) scaleX(1) scaleY(1) translate(-16.696px, -21.629px) rotate(-0.082rad) scaleX(1) scaleY(1);
+  }
+  100% {
+    transform: translateX(-2.052px) translateY(6.197px) translate(16.696px, 21.629px) rotate(0rad) scaleX(1) scaleY(1) translate(-16.696px, -21.629px) rotate(-0.082rad) scaleX(1) scaleY(1);
+  }
+}
+#Ellipse_763 {
+  transform-origin: 0 0;
+  animation: kf_Ellipse_763_transform_0 2s linear infinite;
+}
+</style>
+<foreignObject x="0" y="0" width="153" height="208" overflow="visible" data-figma-3d="true">
+<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:153px;height:208px">
+<div id="eyes_blink_spatial" style="position:absolute;left:0;top:0;margin:0;width:153px;height:156px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 0, 0);transform-style:preserve-3d">
+<div id="eyes_blink_plane" style="position:absolute;left:0;top:0;margin:0;width:153px;height:156px;transform-origin:0 0;transform-origin:50% 50%;perspective-origin:50% 50%;transform-style:preserve-3d">
+<svg xmlns="http://www.w3.org/2000/svg" width="153" height="156" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible;width:100%;height:100%">
+<g id="eyes_blink">
+</g>
+</svg>
+<div id="eyes_blink_2_spatial" style="position:absolute;left:0;top:0;margin:0;width:153px;height:199px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 0, -49);transform-style:preserve-3d">
+<div id="eyes_blink_2_plane" style="position:absolute;left:0;top:0;margin:0;width:153px;height:199px;transform-origin:0 0;transform-origin:50% 50%;perspective:110px;transform-style:preserve-3d">
+<svg xmlns="http://www.w3.org/2000/svg" width="153" height="199" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible;width:100%;height:100%">
+<g id="eyes_blink_2">
+</g>
+</svg>
+<div id="Frame_2087327512_spatial" style="position:absolute;left:0;top:0;margin:0;width:127px;height:152px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 13, 36);transform-style:preserve-3d">
+<div id="Frame_2087327512_plane" style="position:absolute;left:0;top:0;margin:0;width:127px;height:152px;transform-origin:0 0;transform-origin:50% 50%;transform:translateZ(-22px) rotateX(17deg) rotateY(22deg) rotateZ(-8deg);perspective-origin:50% 50%">
+<svg xmlns="http://www.w3.org/2000/svg" width="127" height="152" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible;width:100%;height:100%">
+<g id="Frame_2087327512">
+<path id="Ellipse_761" transform="translate(0 14.5001)" d="M127 79.9999C127 111.756 98.8016 130.75 63.7315 130.75C28.6614 130.75 0 111.756 0 79.9999C0 62.894 3.90745 17.0328 17 6.5C26.9525 -1.50669 45 18 56.5 34L66 32C66 27.5 71.5 0 82.5 0C97.5 0 127 52.5 127 79.9999Z" fill="url(#paint0_linear_3233_4282)"/>
+<g id="Frame_2087327514" transform="translate(46 75) rotate(-0.481483)">
+<ellipse id="Ellipse_762" transform="translate(37.4852 0.897125) rotate(-0.389587)" cx="14.4988" cy="22.1603" rx="14.4988" ry="22.1603" fill="white"/>
+<ellipse id="Ellipse_763" transform="translate(-2.05215 6.19673) rotate(-4.71146)" cx="14.863" cy="22.9277" rx="14.863" ry="22.9277" fill="white"/>
+</g>
+</g>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</foreignObject>
+<defs>
+<linearGradient id="paint0_linear_3233_4282" x1="63.5" y1="0" x2="63.5" y2="130.75" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FC30FF"/>
+<stop offset="1" stop-color="#FF0A23"/>
+</linearGradient>
+</defs>
+</svg>
