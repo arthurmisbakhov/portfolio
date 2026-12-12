@@ -1,0 +1,87 @@
+<svg width="153" height="208" viewBox="0 0 153 208" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+svg { overflow: visible; }
+@keyframes kf_eyes_moving02_2_spatial_transform_0 {
+  0% {
+    animation-timing-function: ease-in-out;
+    transform: translateY(-39px) translateX(0px) translateY(0px);
+  }
+  50% {
+    animation-timing-function: ease-in-out;
+    transform: translateY(-39px) translateX(0px) translateY(-6px);
+  }
+  100% {
+    transform: translateY(-39px) translateX(0px) translateY(0px);
+  }
+}
+#eyes_moving02_2_spatial {
+  transform-origin: 0 0;
+  animation: kf_eyes_moving02_2_spatial_transform_0 2s linear infinite;
+}
+@keyframes kf_Frame_2087327514_transform_0 {
+  0% {
+    transform: translateX(46px) translateY(75px) translateX(0px) translateY(0px) rotate(-0.008rad) scaleX(1) scaleY(1) skewX(0rad);
+  }
+  25.07% {
+    animation-timing-function: ease-in;
+    transform: translateX(46px) translateY(75px) translateX(0px) translateY(0px) rotate(-0.008rad) scaleX(1) scaleY(1) skewX(0rad);
+  }
+  35.16% {
+    transform: translateX(46px) translateY(75px) translateX(-10.826px) translateY(-0.658px) rotate(-0.008rad) scaleX(1) scaleY(1) skewX(0rad);
+  }
+  64.58% {
+    animation-timing-function: ease-out;
+    transform: translateX(46px) translateY(75px) translateX(-10.826px) translateY(-0.658px) rotate(-0.008rad) scaleX(1) scaleY(1) skewX(0rad);
+  }
+  75.07% {
+    transform: translateX(46px) translateY(75px) translateX(-0.026px) translateY(0.042px) rotate(-0.008rad) scaleX(1) scaleY(1) skewX(0rad);
+  }
+  100% {
+    transform: translateX(46px) translateY(75px) translateX(-0.026px) translateY(0.042px) rotate(-0.008rad) scaleX(1) scaleY(1) skewX(0rad);
+  }
+}
+#Frame_2087327514 {
+  transform-origin: 0 0;
+  animation: kf_Frame_2087327514_transform_0 2s linear infinite;
+}
+</style>
+<foreignObject x="0" y="0" width="153" height="208" overflow="visible" data-figma-3d="true">
+<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:153px;height:208px">
+<div id="eyes_moving02_spatial" style="position:absolute;left:0;top:0;margin:0;width:153px;height:156px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 0, 0);transform-style:preserve-3d">
+<div id="eyes_moving02_plane" style="position:absolute;left:0;top:0;margin:0;width:153px;height:156px;transform-origin:0 0;transform-origin:50% 50%;perspective-origin:50% 50%;transform-style:preserve-3d">
+<svg xmlns="http://www.w3.org/2000/svg" width="153" height="156" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible;width:100%;height:100%">
+<g id="eyes_moving02">
+</g>
+</svg>
+<div id="eyes_moving02_2_spatial" style="position:absolute;left:0;top:0;margin:0;width:153px;height:199px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 0, -39);transform-style:preserve-3d">
+<div id="eyes_moving02_2_plane" style="position:absolute;left:0;top:0;margin:0;width:153px;height:199px;transform-origin:0 0;transform-origin:50% 50%;perspective:110px;transform-style:preserve-3d">
+<svg xmlns="http://www.w3.org/2000/svg" width="153" height="199" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible;width:100%;height:100%">
+<g id="eyes_moving02_2">
+</g>
+</svg>
+<div id="Frame_2087327512_spatial" style="position:absolute;left:0;top:0;margin:0;width:127px;height:152px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 13, 36);transform-style:preserve-3d">
+<div id="Frame_2087327512_plane" style="position:absolute;left:0;top:0;margin:0;width:127px;height:152px;transform-origin:0 0;transform-origin:50% 50%;transform:translateZ(-22px) rotateX(17deg) rotateY(22deg) rotateZ(-8deg);perspective-origin:50% 50%">
+<svg xmlns="http://www.w3.org/2000/svg" width="127" height="152" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible;width:100%;height:100%">
+<g id="Frame_2087327512">
+<path id="Ellipse_761" transform="translate(0 14.5001)" d="M127 79.9999C127 111.756 98.8016 130.75 63.7315 130.75C28.6614 130.75 0 111.756 0 79.9999C0 62.894 3.90745 17.0328 17 6.5C26.9525 -1.50669 45 18 56.5 34L66 32C66 27.5 71.5 0 82.5 0C97.5 0 127 52.5 127 79.9999Z" fill="url(#paint0_linear_3233_4280)"/>
+<g id="Frame_2087327514" transform="translate(46 75) rotate(-0.481483)">
+<ellipse id="Ellipse_762" transform="translate(37.4852 0.897125) rotate(-0.389587)" cx="14.4988" cy="22.1603" rx="14.4988" ry="22.1603" fill="white"/>
+<ellipse id="Ellipse_763" transform="translate(-2.05215 6.19673) rotate(-4.71146)" cx="14.863" cy="22.9277" rx="14.863" ry="22.9277" fill="white"/>
+</g>
+</g>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</foreignObject>
+<defs>
+<linearGradient id="paint0_linear_3233_4280" x1="63.5" y1="0" x2="63.5" y2="130.75" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FC30FF"/>
+<stop offset="1" stop-color="#FF0A23"/>
+</linearGradient>
+</defs>
+</svg>

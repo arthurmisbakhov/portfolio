@@ -1,0 +1,113 @@
+---
+import idle from '../assets/assistant/idle.svg?raw';
+import blink from '../assets/assistant/eyes-blink.svg?raw';
+import lookUp from '../assets/assistant/eyes-moving01.svg?raw';
+import lookSideways from '../assets/assistant/eyes-moving02.svg?raw';
+import body from '../assets/assistant/body-moving.svg?raw';
+
+const clips = {
+  idle,
+  'eyes-blink': blink,
+  'eyes-moving01': lookUp,
+  'eyes-moving02': lookSideways,
+  'body-moving': body,
+};
+
+interface Props { animations?: (keyof typeof clips)[] }
+const { animations = ['idle', 'eyes-blink', 'eyes-moving01'] } = Astro.props;
+const names = [...new Set(['idle' as const, ...animations])];
+
+// Keep the originals intact. Match the blink's baseline and crop empty export space.
+const prepare = (svg: string) => svg
+  .replace('viewBox="0 0 153 208"', 'viewBox="12 -12 129 153"')
+  .replaceAll('translateY(-49px)', 'translateY(-39px)')
+  .replaceAll('matrix(1, 0, 0, 1, 0, -49)', 'matrix(1, 0, 0, 1, 0, -39)');
+---
+
+<ai-avatar aria-hidden="true" data-animation="idle">
+  <template shadowrootmode="open">
+    <style>
+      :host { display: block; width: 32px; height: 32px; flex-shrink: 0; pointer-events: none; }
+      [data-avatar-stage], [data-avatar-stage] > svg { display: block; width: 100%; height: 100%; }
+      [data-avatar-stage] { transform: scale(1.2); transform-origin: center; }
+      @media (prefers-reduced-motion: reduce) {
+        [data-avatar-stage] * { animation-play-state: paused !important; }
+      }
+    </style>
+    <div data-avatar-stage set:html={prepare(idle)}></div>
+  </template>
+  {names.map(name => <template data-avatar-clip={name} set:html={prepare(clips[name])} />)}
+</ai-avatar>
+
+<script>
+  class AiAvatar extends HTMLElement {
+    private stage?: HTMLElement;
+    private clips = new Map<string, HTMLTemplateElement>();
+    private motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    private cyclesLeft = 0;
+    private cycleAnimation = '';
+    private visible = true;
+    private observer?: IntersectionObserver;
+
+    connectedCallback() {
+      this.stage = this.shadowRoot?.querySelector<HTMLElement>('[data-avatar-stage]') ?? undefined;
+      if (!this.stage) return;
+      this.querySelectorAll<HTMLTemplateElement>('[data-avatar-clip]').forEach(template => {
+        this.clips.set(template.dataset.avatarClip!, template);
+      });
+      this.stage.addEventListener('animationiteration', this.onIteration);
+      this.motion.addEventListener('change', this.onMotionChange);
+      document.addEventListener('visibilitychange', this.updatePlayback);
+      this.observer = new IntersectionObserver(([entry]) => {
+        this.visible = entry.isIntersecting;
+        this.updatePlayback();
+      });
+      this.observer.observe(this);
+      this.play('idle');
+    }
+
+    disconnectedCallback() {
+      this.stage?.removeEventListener('animationiteration', this.onIteration);
+      this.motion.removeEventListener('change', this.onMotionChange);
+      document.removeEventListener('visibilitychange', this.updatePlayback);
+      this.observer?.disconnect();
+      this.stage?.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+    }
+
+    private play(name: string) {
+      const clip = this.clips.get(name);
+      if (!this.stage || !clip) return;
+      this.stage.replaceChildren(clip.content.cloneNode(true));
+      this.dataset.animation = name;
+      this.cyclesLeft = name === 'idle' ? 2 + Math.floor(Math.random() * 3) : 1;
+      const animations = this.stage.getAnimations({ subtree: true });
+      this.cycleAnimation = (animations[0] as CSSAnimation | undefined)?.animationName ?? '';
+      // All tracks start together; gestures switch only at a complete breathing cycle.
+      animations.forEach(animation => { animation.currentTime = 0; });
+      this.updatePlayback();
+    }
+
+    private onIteration = (event: Event) => {
+      if ((event as AnimationEvent).animationName !== this.cycleAnimation) return;
+      if (--this.cyclesLeft > 0) return;
+      const gestures = [...this.clips.keys()].filter(name => name !== 'idle');
+      if (this.dataset.animation === 'idle' && gestures.length) {
+        this.play(gestures[Math.floor(Math.random() * gestures.length)]);
+      } else if (this.dataset.animation !== 'idle') {
+        this.play('idle');
+      }
+    };
+
+    private onMotionChange = () => this.play('idle');
+
+    private updatePlayback = () => {
+      const paused = this.motion.matches || document.hidden || !this.visible;
+      this.stage?.getAnimations({ subtree: true }).forEach(animation => {
+        if (paused) animation.pause();
+        else animation.play();
+      });
+    };
+  }
+
+  if (!customElements.get('ai-avatar')) customElements.define('ai-avatar', AiAvatar);
+</script>
