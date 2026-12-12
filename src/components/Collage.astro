@@ -3,21 +3,24 @@ import type { Locale } from '../content/home';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
-const videoUrl = 'https://kinescope.io/64d1bd61-29a7-4765-b733-2829bfc587ee';
+const videoUrl = 'https://kinescope.io/embed/ds5rELtP23SbB9sbPdPYBG';
 ---
 
 <section class="collage" aria-label={lang === 'ru' ? 'Мои работы и немного обо мне' : 'My work and a little about me'}>
   <div class="collage__canvas">
     <div class="piece piece--music" aria-hidden="true"></div>
     <div class="piece piece--portrait" data-scroll-parallax="192">
-      <iframe
-        id="portrait-video"
-        data-background-video={videoUrl}
-        title={lang === 'ru' ? 'Видеопортрет Артура' : 'Arthur’s video portrait'}
-        allow="autoplay; encrypted-media"
-        tabindex="-1"
-        aria-hidden="true"
-      ></iframe>
+      <div class="piece--portrait-ratio">
+        <iframe
+          id="portrait-video"
+          data-background-video={videoUrl}
+          title={lang === 'ru' ? 'Видеопортрет Артура' : 'Arthur’s video portrait'}
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;"
+          allowfullscreen
+          tabindex="-1"
+          aria-hidden="true"
+        ></iframe>
+      </div>
     </div>
     <div class="piece piece--headphones" data-scroll-parallax="-256" aria-hidden="true"></div>
     <div class="piece piece--eight piece--desktop" aria-hidden="true"></div>
@@ -152,7 +155,15 @@ const videoUrl = 'https://kinescope.io/64d1bd61-29a7-4765-b733-2829bfc587ee';
     background-size: cover;
   }
 
+  .piece--portrait-ratio {
+    position: relative;
+    padding-top: 100%;
+    width: 100%;
+  }
+
   .piece--portrait iframe {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;

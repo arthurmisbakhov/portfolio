@@ -5,8 +5,8 @@ import CaseCursor from './CaseCursor.astro';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const copy = searadar[lang];
-const videoUrl = 'https://kinescope.io/7f64fe6f-f565-4b96-ac85-4e0252a46518';
-const posterUrl = 'https://kinescope.io/7f64fe6f-f565-4b96-ac85-4e0252a46518/poster/sm.jpg';
+const videoUrl = 'https://kinescope.io/embed/gJpPbYfZVP2cpEYavarWmy';
+const posterUrl = 'https://kinescope.io/gJpPbYfZVP2cpEYavarWmy/poster/sm.jpg';
 ---
 
 <section id="projects" class="searadar" aria-labelledby="searadar-heading">
@@ -20,8 +20,10 @@ const posterUrl = 'https://kinescope.io/7f64fe6f-f565-4b96-ac85-4e0252a46518/pos
 
     <div class="searadar__canvas">
       <div class="searadar__glass" aria-hidden="true" data-case-video>
-        <img src={posterUrl} alt="" loading="lazy" decoding="async" />
-        <iframe id="searadar-video" data-background-video={videoUrl} data-desktop-only title={copy.videoTitle} allow="autoplay; encrypted-media" tabindex="-1"></iframe>
+        <div class="searadar__glass-ratio">
+          <img src={posterUrl} alt="" loading="lazy" decoding="async" />
+          <iframe id="searadar-video" data-background-video={videoUrl} data-desktop-only title={copy.videoTitle} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" allowfullscreen tabindex="-1"></iframe>
+        </div>
       </div>
       <div class="searadar__web" role="img" aria-label={copy.webAlt}></div>
       <img class="searadar__assistant" src="/images/searadar/img-010.webp" width="800" height="732" alt={copy.assistantAlt} loading="lazy" decoding="async" />
@@ -81,18 +83,15 @@ const posterUrl = 'https://kinescope.io/7f64fe6f-f565-4b96-ac85-4e0252a46518/pos
     left: calc(691 / 1024 * 100%);
     top: calc(312 / 1024 * 100cqw);
     width: calc(276 / 1024 * 100%);
-    aspect-ratio: 1;
     overflow: clip;
     background: var(--black);
   }
+  .searadar__glass-ratio { position: relative; padding-top: 89.78%; width: 100%; }
   .searadar__glass img, .searadar__glass iframe {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 138.043%;
-    max-width: none;
-    height: 138.043%;
-    transform: translate(-50%, -50%);
+    inset: 0;
+    width: 100%;
+    height: 100%;
     border: 0;
     object-fit: contain;
   }
