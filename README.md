@@ -2,6 +2,14 @@
 
 Static Astro site. Implements the hero, responsive collage, and SEARADAR and Apphud case sections from Paper.
 
+The fixed bottom navigation is shared by both language routes. Its active pill appears at the first case and follows the current section. Summury has its own shader styling: while its popover is open, the gray active pill fades out in place and returns to the current section when the popover closes. The future About section should use `id="about"`; until it exists, that link stays inactive. Contact has no action yet. The popover currently reuses the localized hero introduction.
+
+`src/components/BottomNav.astro` follows Paper's updated navigation: Summury comes first, with overlapping sparkle and portrait icons over an animated Pulsing Border. The 56px menu has 4px padding, an 8px backdrop blur, an 80% `--gray-100` fill, and inset highlights. The 48px moving active pill uses white at 20%. The popover is up to 501px wide and fills the available viewport height from 100px below the top to 8px above the menu, with a 16px backdrop blur and an 80% gray fill. Native popover behavior handles repeat-click, Escape, and outside-click dismissal. The layout adapts to narrow screens and bottom safe areas.
+
+`src/scripts/summary-glow.ts` uses the zero-dependency vanilla `@paper-design/shaders` 0.0.84 package, matching Paper's Pulsing Border parameters. The shader loads separately from navigation behavior, pauses when the tab is hidden or the element is offscreen, and stops animating for reduced motion. A locally exported Paper frame supplies its initial and WebGL-unavailable appearance. The portrait and sparkle SVG are also local exports.
+
+A separate fixed 100px backdrop behind the navigation combines six masked backdrop-filter layers for progressively stronger blur toward the bottom, without a darkening gradient. It fades in 100px before the first case enters the viewport and fades out when scrolling back above that threshold. Each layer animates its own opacity so the parent does not create a backdrop boundary that would prevent background sampling. Reduced motion disables fades and smooth scrolling.
+
 ```sh
 npm install
 npm run dev

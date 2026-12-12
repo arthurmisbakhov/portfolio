@@ -17,6 +17,7 @@ html {
   color-scheme: dark;
   background: var(--black);
   font-synthesis: none;
+  scrollbar-gutter: stable;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -27,6 +28,19 @@ body {
   font-family: 'Geist Variable', sans-serif;
   background: var(--black);
 }
+
+html[data-summary-scroll-locked] {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html[data-summary-scroll-locked] body {
+  position: fixed;
+  top: var(--summary-scroll-top);
+  inset-inline: 0;
+}
+
+main { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 
 img { display: block; max-width: 100%; }
 img[data-loading] { visibility: hidden; }

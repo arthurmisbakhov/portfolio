@@ -2,6 +2,7 @@
 :root {
   --white: oklch(100% 0 0);
   --black: oklch(0% 0 0);
+  --gray-100: oklch(34.4% 0 0);
   --blue: oklch(54.6% 0.215 262.9);
   --lt-amber-condensed: "LT Amber Condensed";
   --geist: "Geist";
