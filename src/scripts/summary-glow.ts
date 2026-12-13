@@ -7,6 +7,7 @@ export async function initSummaryGlow() {
   if (!buttons.length || !panel || !popup) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const nav = document.querySelector<HTMLElement>('[data-bottom-nav]');
   const mounts = new Map<HTMLElement, ShaderMount>();
 
   try {
@@ -59,7 +60,7 @@ export async function initSummaryGlow() {
     }
 
     // Supersample the small, bright contour before the browser downsamples it.
-    buttons.forEach(button => mount(button, {
+    const buttonUniforms: PulsingBorderUniforms = {
       ...base,
       u_colors: [...base.u_colors, [212 / 255, 157 / 255, 0, 1]],
       u_colorsCount: 3,
@@ -71,23 +72,30 @@ export async function initSummaryGlow() {
       u_pulse: .25,
       u_smoke: .3,
       u_smokeSize: .6,
-    }, 2814438.1, 128_000, 4));
+    };
 
     const updateMotion = () => {
       const open = popup.matches(':popover-open');
       // The larger shader is created once the panel has a measurable size.
       if (open && !mounts.has(panel)) mount(panel, base, 2479492.747, 1_200_000);
-      buttons.forEach(button => mounts.get(button)?.setSpeed(reducedMotion.matches ? 0 : 1));
+      buttons.forEach(button => {
+        const visible = !nav?.contains(button) || nav.hasAttribute('data-visible');
+        if (visible && !mounts.has(button)) mount(button, buttonUniforms, 2814438.1, 128_000, 4);
+        mounts.get(button)?.setSpeed(visible && !reducedMotion.matches ? 1 : 0);
+      });
       mounts.get(panel)?.setSpeed(open && !reducedMotion.matches ? .4 : 0);
     };
 
     updateMotion();
     reducedMotion.addEventListener('change', updateMotion);
     popup.addEventListener('toggle', updateMotion);
+    const navObserver = new MutationObserver(updateMotion);
+    if (nav) navObserver.observe(nav, { attributes: true, attributeFilter: ['data-visible'] });
 
     const cleanup = () => {
       reducedMotion.removeEventListener('change', updateMotion);
       popup.removeEventListener('toggle', updateMotion);
+      navObserver.disconnect();
       mounts.forEach((shader, host) => {
         shader.dispose();
         host.removeAttribute('data-shader-ready');

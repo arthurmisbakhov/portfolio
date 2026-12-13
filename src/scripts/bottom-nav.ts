@@ -2,7 +2,6 @@ const nav = document.querySelector<HTMLElement>('[data-bottom-nav]');
 const popup = document.querySelector<HTMLElement>('#summary-popup');
 const summary = nav?.querySelector<HTMLButtonElement>('[popovertarget="summary-popup"]');
 const summaryTriggers = document.querySelectorAll<HTMLButtonElement>('[data-summary-trigger]');
-const backdrop = document.querySelector<HTMLElement>('[data-nav-backdrop]');
 const hero = document.querySelector<HTMLElement>('.hero');
 
 if (nav && popup && summary) {
@@ -16,7 +15,6 @@ if (nav && popup && summary) {
     const visible = open || !hero || hero.getBoundingClientRect().bottom <= 64;
     nav!.toggleAttribute('data-visible', visible);
     nav!.inert = !visible;
-    backdrop?.toggleAttribute('data-visible', visible);
   }
 
   function setScrollLocked(locked: boolean) {

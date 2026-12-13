@@ -47,6 +47,8 @@ const prepare = (svg: string) => svg
     private cycleAnimation = '';
     private visible = true;
     private observer?: IntersectionObserver;
+    private nav?: HTMLElement | null;
+    private navObserver?: MutationObserver;
 
     connectedCallback() {
       this.stage = this.shadowRoot?.querySelector<HTMLElement>('[data-avatar-stage]') ?? undefined;
@@ -57,8 +59,13 @@ const prepare = (svg: string) => svg
       this.stage.addEventListener('animationiteration', this.onIteration);
       this.motion.addEventListener('change', this.onMotionChange);
       document.addEventListener('visibilitychange', this.updatePlayback);
+      this.nav = this.closest<HTMLElement>('[data-bottom-nav]');
+      if (this.nav) {
+        this.navObserver = new MutationObserver(this.updatePlayback);
+        this.navObserver.observe(this.nav, { attributes: true, attributeFilter: ['data-visible'] });
+      }
       this.observer = new IntersectionObserver(([entry]) => {
-        this.visible = entry.isIntersecting;
+        this.visible = entry.isIntersecting && entry.intersectionRect.width > 0 && entry.intersectionRect.height > 0;
         this.updatePlayback();
       });
       this.observer.observe(this);
@@ -70,6 +77,7 @@ const prepare = (svg: string) => svg
       this.motion.removeEventListener('change', this.onMotionChange);
       document.removeEventListener('visibilitychange', this.updatePlayback);
       this.observer?.disconnect();
+      this.navObserver?.disconnect();
       this.stage?.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
     }
 
@@ -102,7 +110,8 @@ const prepare = (svg: string) => svg
     private onMotionChange = () => this.play('idle');
 
     private updatePlayback = () => {
-      const paused = this.motion.matches || document.hidden || !this.visible;
+      const paused = this.motion.matches || document.hidden || !this.visible
+        || this.nav?.hasAttribute('data-visible') === false;
       this.stage?.getAnimations({ subtree: true }).forEach(animation => {
         if (paused) animation.pause();
         else animation.play();
