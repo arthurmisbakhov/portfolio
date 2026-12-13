@@ -3,6 +3,7 @@ import '@fontsource-variable/geist';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import BottomNav from '../components/BottomNav.astro';
+import Footer from '../components/Footer.astro';
 import type { Locale } from '../content/home';
 
 interface Props {
@@ -59,6 +60,7 @@ const imageAlt = lang === 'ru'
   </head>
   <body>
     <main><slot /></main>
+    <Footer lang={lang} />
     <BottomNav lang={lang} />
     <script>
       import '../scripts/background-video';

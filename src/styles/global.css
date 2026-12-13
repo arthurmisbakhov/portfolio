@@ -18,6 +18,7 @@ html {
   background: var(--black);
   font-synthesis: none;
   scrollbar-gutter: stable;
+  overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -39,8 +40,6 @@ html[data-summary-scroll-locked] body {
   top: var(--summary-scroll-top);
   inset-inline: 0;
 }
-
-main { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 
 img { display: block; max-width: 100%; }
 img[data-loading] { visibility: hidden; }

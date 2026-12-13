@@ -1,0 +1,146 @@
+---
+import { contact, home, type Locale } from '../content/home';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+---
+
+<footer id="contact" class="footer" aria-labelledby="footer-heading" data-footer>
+  <div class="footer__shader" data-footer-shader aria-hidden="true"></div>
+  <div class="footer__content">
+    <h2 id="footer-heading">Want to work together?<br />Let’s talk.</h2>
+    <div class="footer__actions">
+      <a class="footer__button footer__button--primary" href={contact.telegram} target="_blank" rel="noopener noreferrer">
+        <img src="/icons/telegram.svg" width="20" height="20" alt="" />
+        <span>Telegram</span>
+      </a>
+      <a class="footer__button footer__button--secondary" href={contact.resume} target="_blank" rel="noopener noreferrer">
+        {home[lang].resume}
+      </a>
+    </div>
+  </div>
+  <div class="footer__credits">
+    <span>© Arthur Misbakhov</span>
+    <span data-current-year>{new Date().getFullYear()}</span>
+  </div>
+</footer>
+
+<script>
+  import '../scripts/footer';
+</script>
+
+<style>
+  .footer {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 64px;
+    min-height: 384px;
+    padding: 40px max(24px, calc((100% - 1024px) / 2)) 34px;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  .footer__shader {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    /* Ease the shader's alpha across its full height, with flat ends so the
+       fade never stops at a visible horizontal boundary inside the footer. */
+    --shader-mask: linear-gradient(to bottom,
+      rgb(0 0 0 / 0) 0%,
+      rgb(0 0 0 / .00856) 10%,
+      rgb(0 0 0 / .05792) 20%,
+      rgb(0 0 0 / .16308) 30%,
+      rgb(0 0 0 / .31744) 40%,
+      rgb(0 0 0 / .5) 50%,
+      rgb(0 0 0 / .68256) 60%,
+      rgb(0 0 0 / .83692) 70%,
+      rgb(0 0 0 / .94208) 80%,
+      rgb(0 0 0 / .99144) 90%,
+      rgb(0 0 0 / 1) 100%);
+    -webkit-mask-image: var(--shader-mask);
+    mask-image: var(--shader-mask);
+    mask-mode: alpha;
+    mask-repeat: no-repeat;
+    background:
+      radial-gradient(ellipse at 76% 126%, #ff0c2b 0%, #fc2dee80 23%, transparent 48%),
+      radial-gradient(ellipse at 0% 135%, #fc2dee80, transparent 35%);
+  }
+
+  .footer__shader[data-shader-ready] { background: none; }
+  .footer__shader :global(canvas) { display: block; }
+
+  .footer__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: 650px;
+    max-width: 100%;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--lt-amber-condensed), sans-serif;
+    font-size: var(--text-4xl);
+    font-weight: var(--font-weight-semibold);
+    font-stretch: condensed;
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-normal);
+    text-align: center;
+  }
+
+  .footer__actions { display: flex; justify-content: center; gap: 12px; }
+
+  .footer__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 9999px;
+    color: var(--white);
+    font-family: var(--geist), 'Geist Variable', sans-serif;
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 150ms ease;
+  }
+
+  .footer__button img { flex-shrink: 0; }
+  .footer__button--primary { background: var(--blue); }
+  .footer__button--secondary { background: color-mix(in oklab, var(--white) 10%, transparent); }
+  .footer__button:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+
+  .footer__credits {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: color-mix(in oklab, var(--white) 60%, transparent);
+  }
+
+  @media (hover: hover) {
+    .footer__button--primary:hover { background: color-mix(in oklab, var(--blue) 88%, var(--white)); }
+    .footer__button--secondary:hover { background: color-mix(in oklab, var(--white) 18%, transparent); }
+  }
+
+  @media (max-width: 767px) {
+    .footer { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+    .footer__button { min-height: 44px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer__button { transition: none; }
+  }
+</style>
