@@ -13,8 +13,8 @@ const clips = {
   'body-moving': body,
 };
 
-interface Props { animations?: (keyof typeof clips)[] }
-const { animations = ['idle', 'eyes-blink', 'eyes-moving01'] } = Astro.props;
+interface Props { animations?: (keyof typeof clips)[]; width?: number; height?: number }
+const { animations = ['idle', 'eyes-blink', 'eyes-moving01'], width = 32, height = 32 } = Astro.props;
 const names = [...new Set(['idle' as const, ...animations])];
 
 // Keep the originals intact. Match the blink's baseline and crop empty export space.
@@ -24,12 +24,12 @@ const prepare = (svg: string) => svg
   .replaceAll('matrix(1, 0, 0, 1, 0, -49)', 'matrix(1, 0, 0, 1, 0, -39)');
 ---
 
-<ai-avatar aria-hidden="true" data-animation="idle">
+<ai-avatar aria-hidden="true" data-animation="idle" style={`--avatar-width: ${width}px; --avatar-height: ${height}px; --avatar-scale: ${width === 32 ? 1.2 : 1}`}>
   <template shadowrootmode="open">
     <style>
-      :host { display: block; width: 32px; height: 32px; flex-shrink: 0; pointer-events: none; }
+      :host { display: block; width: var(--avatar-width, 32px); height: var(--avatar-height, 32px); flex-shrink: 0; pointer-events: none; }
       [data-avatar-stage], [data-avatar-stage] > svg { display: block; width: 100%; height: 100%; }
-      [data-avatar-stage] { transform: scale(1.2); transform-origin: center; }
+      [data-avatar-stage] { transform: scale(var(--avatar-scale, 1.2)); transform-origin: center; }
       @media (prefers-reduced-motion: reduce) {
         [data-avatar-stage] * { animation-play-state: paused !important; }
       }
@@ -88,7 +88,11 @@ const prepare = (svg: string) => svg
     }
 
     private onIteration = (event: Event) => {
-      if ((event as AnimationEvent).animationName !== this.cycleAnimation) return;
+      const name = (event as AnimationEvent).animationName;
+      // A closed popover has no CSSAnimation objects when play() runs.
+      // Pick the clock track once the visible clip actually completes a cycle.
+      if (!this.cycleAnimation) this.cycleAnimation = name;
+      if (name !== this.cycleAnimation) return;
       if (--this.cyclesLeft > 0) return;
       const gestures = [...this.clips.keys()].filter(name => name !== 'idle');
       if (this.dataset.animation === 'idle' && gestures.length) {

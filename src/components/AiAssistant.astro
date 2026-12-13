@@ -1,0 +1,110 @@
+---
+import { assistant } from '../content/assistant';
+import type { Locale } from '../content/home';
+import AiAvatar from './AiAvatar.astro';
+
+interface Props { lang: Locale }
+const copy = assistant[Astro.props.lang];
+---
+
+<section class="summary-popup" id="summary-popup" popover="auto" aria-label={copy.label} data-assistant>
+  <div class="summary-popup__glow" data-assistant-glow aria-hidden="true"></div>
+  <div class="assistant__content">
+    <div class="assistant__conversation" data-assistant-conversation>
+      <div class="assistant__character">
+        <AiAvatar animations={['idle', 'eyes-blink', 'eyes-moving01', 'eyes-moving02', 'body-moving']} width={55} height={60} />
+      </div>
+      <p class="assistant__greeting">{copy.greeting}</p>
+      <div class="assistant__suggestions" data-assistant-suggestions>
+        {copy.suggestions.map(question => <button class="assistant__suggestion" type="button" data-assistant-question>{question}</button>)}
+      </div>
+      <div class="assistant__messages" data-assistant-messages role="log" aria-label={copy.messages} aria-live="polite" aria-relevant="additions text"></div>
+    </div>
+    <div class="assistant__footer">
+      <p class="assistant__status" data-assistant-status role="status" hidden>{copy.unavailable}</p>
+      <form class="assistant__composer" data-assistant-form>
+        <div class="assistant__input-wrap">
+          <textarea class="assistant__input" data-assistant-input rows="1" maxlength="4000" placeholder={copy.placeholder} aria-label={copy.placeholder} enterkeyhint="send"></textarea>
+        </div>
+        <button class="assistant__send" type="submit" aria-label={copy.send} disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/ai-assistant';
+</script>
+
+<style>
+  .summary-popup {
+    --assistant-top-space: clamp(16px, calc((var(--assistant-viewport-height, 100dvh) - 600px) / 2), 100px);
+    position: fixed;
+    inset: calc(var(--assistant-viewport-top, 0px) + var(--assistant-top-space)) auto auto 50%;
+    width: min(501px, calc(100% - 32px));
+    height: calc(var(--assistant-viewport-height, 100dvh) - var(--assistant-top-space) - 96px - env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    padding: 0;
+    overflow: clip;
+    border: 0;
+    border-radius: var(--radius-3xl);
+    background: color-mix(in oklab, var(--gray-100) 50%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    color: var(--white);
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(.98);
+    transform-origin: center bottom;
+    transition: opacity 180ms ease, transform 300ms cubic-bezier(.22, 1, .36, 1), display 300ms allow-discrete, overlay 300ms allow-discrete;
+  }
+
+  .summary-popup:popover-open { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  .summary-popup::backdrop { background: transparent; }
+  .summary-popup__glow {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at 0 0, #ff0c2b30, transparent 35%), radial-gradient(ellipse at 100% 100%, #fc2dee30, transparent 35%), oklch(17.7% .046 332.2 / 80%);
+    box-shadow: inset 0 0 18px #fc2dee30;
+    pointer-events: none;
+  }
+  .summary-popup__glow[data-shader-ready] { background: oklch(17.7% .046 332.2 / 80%); box-shadow: none; }
+  .assistant__content { position: relative; display: flex; flex-direction: column; gap: 24px; height: 100%; padding: 24px; }
+  .assistant__conversation { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; overflow-wrap: anywhere; }
+  .assistant__character { flex-shrink: 0; width: 55px; height: 60px; }
+  .assistant__greeting { margin: 0; font-size: var(--text-base); line-height: var(--leading-normal); }
+  .assistant__suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; }
+  .assistant__suggestion, .assistant__messages :global(.assistant__message) { max-width: 100%; padding: 12px; border: 0; border-radius: var(--radius-2xl); background: #ffffff1a; color: var(--white); font: inherit; font-size: var(--text-base); line-height: var(--leading-normal); text-align: left; overflow-wrap: anywhere; }
+  .assistant__suggestion { max-width: 306px; cursor: pointer; transition: background 150ms ease; }
+  .assistant__suggestion:hover { background: #ffffff26; }
+  .assistant__suggestion:focus-visible, .assistant__send:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .assistant__messages { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; width: 100%; }
+  .assistant__messages:empty { display: none; }
+  .assistant__messages :global(.assistant__message) { margin: 0; max-width: 90%; white-space: pre-wrap; }
+  .assistant__suggestions[hidden] { display: none; }
+  .assistant__footer { display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; margin-top: auto; }
+  .assistant__status { margin: 0; font-size: var(--text-sm); line-height: var(--leading-normal); color: #ffffffb3; }
+  .assistant__composer { display: flex; align-items: flex-end; gap: 12px; width: 100%; padding: 4px; border-radius: var(--radius-2xl); background: #ffffff1a; }
+  .assistant__composer:focus-within { outline: 1px solid #ffffff4d; }
+  .assistant__input-wrap { display: flex; align-items: center; flex: 1; min-width: 0; min-height: 48px; }
+  .assistant__input { display: block; width: 100%; min-width: 0; height: calc(1lh + 16px); padding: 8px; border: 0; outline: 0; border-radius: 12px; resize: none; background: transparent; color: var(--white); font: inherit; font-size: var(--text-base); line-height: var(--leading-normal); overflow-wrap: anywhere; scrollbar-width: thin; }
+  .assistant__input::placeholder { color: #ffffff80; opacity: 1; }
+  .assistant__send { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px; padding: 12px; border: 0; border-radius: var(--radius-xl); background: linear-gradient(in oklab 180deg, oklch(70.1% .296 331), oklch(63.2% .254 26.1)); color: var(--white); cursor: pointer; }
+  .assistant__send:disabled { cursor: default; }
+  .assistant__send:not(:disabled):hover { filter: brightness(1.12); }
+  .assistant__send:not(:disabled):active { transform: scale(.95); }
+  @starting-style {
+    .summary-popup:popover-open { opacity: 0; transform: translate(-50%, 10px) scale(.98); }
+  }
+  @media (max-width: 439px), (max-height: 600px) {
+    .assistant__content { padding: 20px; gap: 16px; }
+    .assistant__conversation { gap: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .summary-popup, .assistant__suggestion { transition: none; }
+  }
+</style>

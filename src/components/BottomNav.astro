@@ -1,7 +1,7 @@
 ---
-import { home, type Locale } from '../content/home';
-import { summaryPlaceholder } from '../content/summary-placeholder';
+import type { Locale } from '../content/home';
 import AiAvatar from './AiAvatar.astro';
+import AiAssistant from './AiAssistant.astro';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -30,12 +30,7 @@ const blurSteps = [1, 2, 4, 8, 16, 32];
   </nav>
 </div>
 
-<section class="summary-popup" id="summary-popup" popover="auto" aria-label={lang === 'ru' ? 'Обо мне — кратко' : 'About me — summary'}>
-  <div class="summary-popup__content">
-    <p>{home[lang].heading}</p>
-    {summaryPlaceholder(lang).map(paragraph => <p>{paragraph}</p>)}
-  </div>
-</section>
+<AiAssistant lang={lang} />
 
 <script>
   import '../scripts/bottom-nav';
@@ -88,7 +83,7 @@ const blurSteps = [1, 2, 4, 8, 16, 32];
   .bottom-nav {
     position: fixed;
     z-index: 21;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px) + var(--assistant-keyboard-offset, 0px));
     left: 50%;
     transform: translateX(-50%);
     max-width: calc(100% - 16px);
@@ -148,47 +143,20 @@ const blurSteps = [1, 2, 4, 8, 16, 32];
   .bottom-nav__item[aria-disabled='true'] { cursor: default; }
   .bottom-nav__item:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
   .bottom-nav__summary { gap: 4px; padding: 8px 14px 8px 10px; overflow: clip; }
+  :global(body:has(#summary-popup:popover-open)) .bottom-nav__summary { gap: 0; padding-inline: 14px; }
+  :global(body:has(#summary-popup:popover-open)) .bottom-nav__avatar { display: none; }
   .bottom-nav__glow {
     position: absolute;
     inset: 0;
     overflow: clip;
     border-radius: inherit;
-    background: oklch(27.4% .136 290.2) url('/images/navigation/summary-glow.webp') center / 100% 100% no-repeat;
+    background: radial-gradient(ellipse at top left, #ff0c2b80, transparent 65%), radial-gradient(ellipse at bottom right, #fc2dee80, transparent 65%), oklch(24.3% .103 332.2);
+    box-shadow: inset 0 0 4px #fc2dee80, inset 0 -1px 2px #d49d00;
     pointer-events: none;
   }
-  .bottom-nav__glow[data-shader-ready] { background-image: none; }
+  .bottom-nav__glow[data-shader-ready] { background: oklch(24.3% .103 332.2); box-shadow: none; }
   .bottom-nav__avatar { position: relative; display: flex; align-items: center; flex-shrink: 0; transform: translateY(-2px); }
   .bottom-nav__summary-label { position: relative; }
-
-  .summary-popup {
-    position: fixed;
-    inset: 100px auto auto 50%;
-    width: min(501px, calc(100% - 32px));
-    height: calc(100dvh - 184px - env(safe-area-inset-bottom, 0px));
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-    border: 0;
-    border-radius: var(--radius-3xl);
-    background: color-mix(in oklab, var(--gray-100) 80%, transparent);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    color: var(--white);
-    opacity: 0;
-    transform: translate(-50%, 10px) scale(.98);
-    transform-origin: center bottom;
-    transition: opacity 180ms ease, transform 300ms cubic-bezier(.22, 1, .36, 1), display 300ms allow-discrete, overlay 300ms allow-discrete;
-  }
-
-  .summary-popup:popover-open { opacity: 1; transform: translate(-50%, 0) scale(1); }
-  .summary-popup::backdrop { background: transparent; }
-  .summary-popup__content { height: 100%; overflow: auto; overscroll-behavior: contain; padding: 20px; border-radius: inherit; }
-  .summary-popup p { margin: 0; font-size: var(--text-base); line-height: var(--leading-normal); }
-  .summary-popup p + p { margin-top: 16px; }
-
-  @starting-style {
-    .summary-popup:popover-open { opacity: 0; transform: translate(-50%, 10px) scale(.98); }
-  }
 
   @media (max-width: 439px) {
     .bottom-nav__item { padding-inline: 8px; font-size: var(--text-sm); }
@@ -202,6 +170,6 @@ const blurSteps = [1, 2, 4, 8, 16, 32];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bottom-nav__indicator, .summary-popup, .summary-scrim, .nav-backdrop, .nav-backdrop__blur { transition: none; }
+    .bottom-nav__indicator, .summary-scrim, .nav-backdrop, .nav-backdrop__blur { transition: none; }
   }
 </style>
