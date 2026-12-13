@@ -1,14 +1,14 @@
 ---
 import AiAvatar from './AiAvatar.astro';
 
-interface Props { placement?: 'hero' | 'nav' }
-const { placement = 'nav' } = Astro.props;
+interface Props { placement?: 'hero' | 'nav'; label?: string }
+const { placement = 'nav', label = 'Ask AI' } = Astro.props;
 ---
 
 <button class:list={['ask-ai-button', `ask-ai-button--${placement}`]} type="button" popovertarget="summary-popup" aria-expanded="false" aria-controls="summary-popup" data-summary-trigger>
   <span class="ask-ai-button__glow" data-summary-glow aria-hidden="true"></span>
   <span class="ask-ai-button__avatar"><AiAvatar /></span>
-  <span class="ask-ai-button__label">Ask AI</span>
+  <span class="ask-ai-button__label">{label}</span>
 </button>
 
 <style>
@@ -55,5 +55,14 @@ const { placement = 'nav' } = Astro.props;
 
   @media (max-width: 439px) {
     .ask-ai-button--nav { gap: 2px; padding-inline: 8px 10px; font-size: var(--text-sm); }
+    :global(html[lang='ru']) .ask-ai-button--nav { gap: 0; }
+    :global(html[lang='ru']) .ask-ai-button--nav .ask-ai-button__avatar { display: none; }
+  }
+
+  @media (max-width: 374px) {
+    :global(html[lang='ru']) .ask-ai-button--nav,
+    :global(html[lang='ru'] body:has(#summary-popup:popover-open)) .ask-ai-button--nav {
+      padding-inline: 4px;
+    }
   }
 </style>
