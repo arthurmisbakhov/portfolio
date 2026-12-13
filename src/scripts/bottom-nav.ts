@@ -42,10 +42,14 @@ if (nav && popup && summary) {
     // The section becomes current once its start reaches the upper third.
     // Resolve targets afresh so a future #about section works without a nav change.
     const activationLine = window.innerHeight * 0.33;
+    const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     for (const item of items) {
       const target = document.getElementById(item.dataset.navSection!);
       item.setAttribute('aria-disabled', String(!target));
-      if (target && target.getBoundingClientRect().top <= activationLine) active = item;
+      if (!target) continue;
+      const top = target.getBoundingClientRect().top;
+      // The short footer cannot reach the upper third in a tall viewport.
+      if (top <= activationLine || (item.dataset.navSection === 'contact' && atPageEnd && top < window.innerHeight)) active = item;
     }
 
     const open = popup.matches(':popover-open');
