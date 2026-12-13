@@ -1,10 +1,13 @@
 ---
-import type { Locale } from '../content/home';
+import { home, type Locale } from '../content/home';
 import AskAiButton from './AskAiButton.astro';
 import AiAssistant from './AiAssistant.astro';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
+const copy = lang === 'ru'
+  ? { projects: 'Проекты', about: 'Обо мне', contact: 'Контакты' }
+  : { projects: 'Projects', about: 'About', contact: 'Contact' };
 ---
 
 <div class="summary-scrim" aria-hidden="true"></div>
@@ -12,10 +15,10 @@ const { lang } = Astro.props;
 <div class="bottom-nav" data-bottom-nav inert>
   <nav class="bottom-nav__items" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
     <span class="bottom-nav__indicator" aria-hidden="true"></span>
-    <AskAiButton />
-    <a class="bottom-nav__item" href="#projects" data-nav-section="projects">Projects</a>
-    <a class="bottom-nav__item" href="#about" data-nav-section="about">About</a>
-    <a class="bottom-nav__item" href="#contact" data-nav-section="contact">Contact</a>
+    <AskAiButton label={home[lang].askAi} />
+    <a class="bottom-nav__item" href="#projects" data-nav-section="projects">{copy.projects}</a>
+    <a class="bottom-nav__item" href="#about" data-nav-section="about">{copy.about}</a>
+    <a class="bottom-nav__item" href="#contact" data-nav-section="contact">{copy.contact}</a>
   </nav>
 </div>
 
@@ -124,6 +127,7 @@ const { lang } = Astro.props;
 
   @media (max-width: 374px) {
     .bottom-nav__items { gap: 2px; }
+    :global(html[lang='ru']) .bottom-nav__items { gap: 0; }
     .bottom-nav__item { padding-inline: 4px; }
   }
 

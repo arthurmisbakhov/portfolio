@@ -1,0 +1,110 @@
+---
+import { contact, home, type Locale } from '../content/home';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const copy = home[lang];
+---
+
+<header class="header">
+  <div class="header__inner">
+    <a class="header__name" href={lang === 'ru' ? '/ru/' : '/'}>{copy.title}</a>
+    <div class="header__actions">
+      <a class="header__resume" href={contact.resume} target="_blank" rel="noopener noreferrer">
+        {copy.resume}
+      </a>
+      <nav class="header__languages" aria-label={lang === 'ru' ? 'Язык сайта' : 'Site language'}>
+        <a href="/ru/" lang="ru" hreflang="ru" aria-label="Русский" aria-current={lang === 'ru' ? 'page' : undefined}>RU</a>
+        <a href="/" lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    padding: 20px 24px 10px;
+    background: var(--black);
+    font-family: var(--geist), 'Geist Variable', sans-serif;
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--leading-tight);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    max-width: var(--container-5xl);
+    margin-inline: auto;
+  }
+
+  .header a {
+    color: var(--white);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .header__name {
+    flex-shrink: 0;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-tighter);
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .header__resume,
+  .header__languages {
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--white) 10%, transparent);
+  }
+
+  .header__resume { padding: 6px 8px; }
+
+  .header__languages {
+    display: flex;
+    align-items: center;
+    padding: 2px;
+  }
+
+  .header__languages a {
+    padding: 4px 6px;
+    border-radius: 9999px;
+  }
+
+  .header__languages a[aria-current='page'] {
+    background: color-mix(in oklab, var(--white) 10%, transparent);
+  }
+
+  .header__resume,
+  .header__languages a { transition: background-color 150ms ease; }
+
+  @media (hover: hover) {
+    .header__resume:hover,
+    .header__languages a:hover {
+      background: color-mix(in oklab, var(--white) 18%, transparent);
+    }
+  }
+
+  .header a:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 767px) {
+    .header { padding-inline: 12px; }
+    .header__actions { gap: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header__resume,
+    .header__languages a { transition: none; }
+  }
+</style>

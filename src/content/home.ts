@@ -51,7 +51,8 @@ export const home = {
     description: 'Продуктовый дизайнер с опытом 5+ лет. Продумываю сложные сценарии, проектирую интерфейсы и использую ИИ, чтобы превращать дизайн в функциональные продукты.',
     heading: 'Продуктовый дизайнер с\u00a0опытом 5+ лет. Продумываю сложные сценарии, проектирую интерфейсы и\u00a0использую ИИ, чтобы превращать дизайн в\u00a0функциональные продукты.',
     industries: 'TravelTech, Saas, AI, B2B, B2C',
-    telegram: 'Написать в Telegram',
+    telegram: 'Телеграм',
+    askAi: 'Спросить ИИ',
     resume: 'Резюме',
   },
   en: {
@@ -59,8 +60,9 @@ export const home = {
     description: 'Product designer with 5+ years of experience. I think through complex user flows, design interfaces, and use AI to turn designs into functional products.',
     heading: 'Product designer with 5+ years of experience. I think through complex user flows, design interfaces, and use AI to turn designs into functional products.',
     industries: 'TravelTech, Saas, AI, B2B, B2C',
-    telegram: 'Message on Telegram',
-    resume: 'Résumé',
+    telegram: 'Telegram',
+    askAi: 'Ask AI',
+    resume: 'CV',
   },
 } satisfies Record<Locale, {
   title: string;
@@ -68,5 +70,6 @@ export const home = {
   heading: string;
   industries: string;
   telegram: string;
+  askAi: string;
   resume: string;
 }>;

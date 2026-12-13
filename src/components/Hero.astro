@@ -14,13 +14,10 @@ const copy = home[lang];
       <p class="hero__industries">{copy.industries}</p>
     </div>
     <div class="hero__actions">
+      <AskAiButton placement="hero" label={copy.askAi} />
       <a class="button button--primary" href={contact.telegram} target="_blank" rel="noopener noreferrer">
         <img src="/icons/telegram.svg" width="20" height="20" alt="" />
         <span>{copy.telegram}</span>
-      </a>
-      <AskAiButton placement="hero" />
-      <a class="button button--secondary" href={contact.resume} target="_blank" rel="noopener noreferrer">
-        {copy.resume}
       </a>
     </div>
   </div>
@@ -32,8 +29,7 @@ const copy = home[lang];
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 564px;
-    padding: 200px 24px 40px;
+    padding: 140px 24px 40px;
     background: var(--black);
   }
 
@@ -100,11 +96,9 @@ const copy = home[lang];
   .button img { flex-shrink: 0; }
 
   .button--primary { background: var(--blue); }
-  .button--secondary { background: color-mix(in oklab, var(--white) 10%, transparent); }
 
   @media (hover: hover) {
     .button--primary:hover { background: color-mix(in oklab, var(--blue) 88%, var(--white)); }
-    .button--secondary:hover { background: color-mix(in oklab, var(--white) 18%, transparent); }
   }
 
   .button:focus-visible {
@@ -119,7 +113,7 @@ const copy = home[lang];
   }
 
   @media (max-width: 639px) {
-    .hero { padding: 128px 20px 40px; }
+    .hero { padding: 140px 20px 40px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
