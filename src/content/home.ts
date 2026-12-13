@@ -2,8 +2,30 @@ export type Locale = 'en' | 'ru';
 
 export const contact = {
   telegram: 'https://t.me/arthuruix',
+  email: 'arthur.uix@gmail.com',
   resume: 'https://drive.google.com/file/d/1mlVxoP1hclSr9lvZ9MxePMEoz7DCBCBq/view',
 };
+
+export const footer = {
+  ru: {
+    heading: 'Есть идея для проекта?',
+    description: 'Напиши мне. Буду рад познакомиться, обсудить задачу и\u00a0подумать, чем могу помочь.',
+    email: 'Почта',
+    copyEmail: 'Скопировать почту',
+    copied: 'Скопирована',
+    copyError: 'Не удалось скопировать. Почта:',
+    timeLabel: 'Время в Санкт-Петербурге',
+  },
+  en: {
+    heading: 'Have a project in mind?',
+    description: 'Drop me a line. I’d love to get to know you, hear about your project, and see how I can help.',
+    email: 'Email',
+    copyEmail: 'Copy email address',
+    copied: 'Copied',
+    copyError: 'Couldn’t copy. Email:',
+    timeLabel: 'Local time, UTC+3',
+  },
+} satisfies Record<Locale, Record<'heading' | 'description' | 'email' | 'copyEmail' | 'copied' | 'copyError' | 'timeLabel', string>>;
 
 export const apphud = {
   ru: {
