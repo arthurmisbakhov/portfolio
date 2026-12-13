@@ -5,14 +5,7 @@ import AiAssistant from './AiAssistant.astro';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
-const blurSteps = [1, 2, 4, 8, 16, 32];
 ---
-
-<div class="nav-backdrop" data-nav-backdrop aria-hidden="true">
-  {blurSteps.map((blur, index) => (
-    <div class="nav-backdrop__blur" style={`--blur: ${blur}px; --start: ${index * 12.5}%; --end: ${(index + 2) * 12.5}%`}></div>
-  ))}
-</div>
 
 <div class="summary-scrim" aria-hidden="true"></div>
 
@@ -50,31 +43,6 @@ const blurSteps = [1, 2, 4, 8, 16, 32];
     pointer-events: auto;
     cursor: default;
   }
-
-  .nav-backdrop {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 20;
-    height: calc(100px + env(safe-area-inset-bottom, 0px));
-    pointer-events: none;
-    visibility: hidden;
-    transition: visibility 240ms;
-  }
-
-  .nav-backdrop[data-visible] { visibility: visible; }
-
-  .nav-backdrop__blur {
-    position: absolute;
-    inset: 0;
-    -webkit-backdrop-filter: blur(var(--blur));
-    backdrop-filter: blur(var(--blur));
-    -webkit-mask-image: linear-gradient(to bottom, transparent var(--start), black var(--end));
-    mask-image: linear-gradient(to bottom, transparent var(--start), black var(--end));
-    opacity: 0;
-    transition: opacity 240ms ease;
-  }
-
-  .nav-backdrop[data-visible] .nav-backdrop__blur { opacity: 1; }
 
   .bottom-nav {
     position: fixed;
@@ -160,6 +128,6 @@ const blurSteps = [1, 2, 4, 8, 16, 32];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bottom-nav, .bottom-nav__indicator, .summary-scrim, .nav-backdrop, .nav-backdrop__blur { transition: none; }
+    .bottom-nav, .bottom-nav__indicator, .summary-scrim { transition: none; }
   }
 </style>
