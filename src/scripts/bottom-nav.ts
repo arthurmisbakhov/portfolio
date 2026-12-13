@@ -1,13 +1,23 @@
 const nav = document.querySelector<HTMLElement>('[data-bottom-nav]');
 const popup = document.querySelector<HTMLElement>('#summary-popup');
 const summary = nav?.querySelector<HTMLButtonElement>('[popovertarget="summary-popup"]');
+const summaryTriggers = document.querySelectorAll<HTMLButtonElement>('[data-summary-trigger]');
 const backdrop = document.querySelector<HTMLElement>('[data-nav-backdrop]');
+const hero = document.querySelector<HTMLElement>('.hero');
 
 if (nav && popup && summary) {
   const items = Array.from(nav.querySelectorAll<HTMLAnchorElement>('[data-nav-section]'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   let lockedScroll: { x: number; y: number } | undefined;
+
+  function updateNavVisibility(open: boolean) {
+    // Reveal the navigation once the collage is near the top of the viewport.
+    const visible = open || !hero || hero.getBoundingClientRect().bottom <= 64;
+    nav!.toggleAttribute('data-visible', visible);
+    nav!.inert = !visible;
+    backdrop?.toggleAttribute('data-visible', visible);
+  }
 
   function setScrollLocked(locked: boolean) {
     const root = document.documentElement;
@@ -30,9 +40,6 @@ if (nav && popup && summary) {
     frame = 0;
     if (!nav || !popup || !summary) return;
 
-    const projects = document.getElementById('projects');
-    backdrop?.toggleAttribute('data-visible', Boolean(projects && projects.getBoundingClientRect().top <= window.innerHeight + 100));
-
     let active: HTMLElement | undefined;
     // The section becomes current once its start reaches the upper third.
     // Resolve targets afresh so a future #about section works without a nav change.
@@ -44,8 +51,9 @@ if (nav && popup && summary) {
     }
 
     const open = popup.matches(':popover-open');
+    updateNavVisibility(open);
     if (open) active = summary;
-    summary.setAttribute('aria-expanded', String(open));
+    summaryTriggers.forEach(trigger => trigger.setAttribute('aria-expanded', String(open)));
 
     for (const item of items) {
       if (item === active) item.setAttribute('aria-current', 'location');
@@ -81,7 +89,9 @@ if (nav && popup && summary) {
   }
 
   popup.addEventListener('beforetoggle', (event) => {
-    setScrollLocked((event as ToggleEvent).newState === 'open');
+    const open = (event as ToggleEvent).newState === 'open';
+    setScrollLocked(open);
+    updateNavVisibility(open);
     scheduleUpdate();
   });
   popup.addEventListener('toggle', () => {

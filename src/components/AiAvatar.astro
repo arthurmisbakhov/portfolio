@@ -44,7 +44,6 @@ const prepare = (svg: string) => svg
     private stage?: HTMLElement;
     private clips = new Map<string, HTMLTemplateElement>();
     private motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    private cyclesLeft = 0;
     private cycleAnimation = '';
     private visible = true;
     private observer?: IntersectionObserver;
@@ -79,10 +78,9 @@ const prepare = (svg: string) => svg
       if (!this.stage || !clip) return;
       this.stage.replaceChildren(clip.content.cloneNode(true));
       this.dataset.animation = name;
-      this.cyclesLeft = name === 'idle' ? 2 + Math.floor(Math.random() * 3) : 1;
       const animations = this.stage.getAnimations({ subtree: true });
       this.cycleAnimation = (animations[0] as CSSAnimation | undefined)?.animationName ?? '';
-      // All tracks start together; gestures switch only at a complete breathing cycle.
+      // All tracks start together; alternate one breathing cycle with one gesture.
       animations.forEach(animation => { animation.currentTime = 0; });
       this.updatePlayback();
     }
@@ -93,7 +91,6 @@ const prepare = (svg: string) => svg
       // Pick the clock track once the visible clip actually completes a cycle.
       if (!this.cycleAnimation) this.cycleAnimation = name;
       if (name !== this.cycleAnimation) return;
-      if (--this.cyclesLeft > 0) return;
       const gestures = [...this.clips.keys()].filter(name => name !== 'idle');
       if (this.dataset.animation === 'idle' && gestures.length) {
         this.play(gestures[Math.floor(Math.random() * gestures.length)]);
