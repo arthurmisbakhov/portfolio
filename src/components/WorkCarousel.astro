@@ -4,7 +4,6 @@ import type { Locale } from '../content/home';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const copy = lang === 'ru' ? {
-  heading: ['Тут какой нибудь заголовок', 'будет в две строки'],
   label: 'Карусель работ',
   hint: 'Потяните, чтобы посмотреть работы',
   keyboard: 'Используйте стрелки влево и вправо для переключения работ.',
@@ -12,7 +11,6 @@ const copy = lang === 'ru' ? {
   video: 'Шоурил — дизайн интерфейсов и анимация',
   images: ['VK — лента с музыкой и историями', 'VK — два варианта ленты', 'Opentrails — поиск маршрутов для походов', 'Сервис записи в клиники — сравнение цен на приём'],
 } : {
-  heading: ['A heading will go here', 'across two lines'],
   label: 'Work carousel',
   hint: 'Drag to explore the work',
   keyboard: 'Use the left and right arrow keys to browse the work.',
@@ -24,10 +22,7 @@ const images = ['vk-feed-detail', 'vk-feed', 'opentrails', 'healthcare'];
 const videoId = '9oQVzKoHZQwRzvYzi4E1q1';
 ---
 
-<section id="more-work" class="work" aria-labelledby="work-heading" data-work-carousel>
-  <header class="work__header" data-work-drag-surface>
-    <h2 id="work-heading">{copy.heading[0]}<br />{copy.heading[1]}</h2>
-  </header>
+<section id="more-work" class="work" aria-label={copy.label} data-work-carousel>
   <p id="work-instructions" class="work__sr-only">{copy.hint}. {copy.keyboard}</p>
   <div class="work__rail" tabindex="0" role="region" aria-roledescription={lang === 'ru' ? 'карусель' : 'carousel'} aria-label={copy.label} aria-describedby="work-instructions" data-work-rail>
     <div class="work__slide" role="group" aria-roledescription={lang === 'ru' ? 'слайд' : 'slide'} aria-label={`${copy.slide} 1 / 5`} data-work-slide>
@@ -63,17 +58,6 @@ const videoId = '9oQVzKoHZQwRzvYzi4E1q1';
     margin-inline: auto;
     padding-block: 10px 100px;
     background: var(--black);
-  }
-  .work__header { padding-inline: var(--work-gutter); margin-bottom: 48px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
-  h2 {
-    max-width: 461px;
-    margin: 0 auto;
-    font-family: var(--lt-amber-condensed), sans-serif;
-    font-size: var(--text-3xl);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--leading-snug);
-    text-align: center;
-    text-wrap: balance;
   }
   .work__rail {
     display: flex;
@@ -125,8 +109,6 @@ const videoId = '9oQVzKoHZQwRzvYzi4E1q1';
   @media (min-width: 768px) and (max-width: 1023px) { .work { --work-gutter: 6%; --work-peek: 56px; } }
   @media (max-width: 767px) {
     .work { --work-gutter: 12px; --work-peek: 48px; max-width: 480px; padding-block: 20px 40px; }
-    .work__header { margin-bottom: 32px; }
-    h2 { max-width: 320px; font-size: var(--text-2xl); }
     .work__card { border-radius: var(--radius-2xl); }
   }
   @media (prefers-reduced-motion: reduce) { .work__video iframe { transition: none; } }
