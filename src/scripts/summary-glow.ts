@@ -1,10 +1,10 @@
 import { ShaderMount, getShaderNoiseTexture, pulsingBorderFragmentShader, type PulsingBorderUniforms } from '@paper-design/shaders';
 
 export async function initSummaryGlow() {
-  const button = document.querySelector<HTMLElement>('[data-summary-glow]');
+  const buttons = document.querySelectorAll<HTMLElement>('[data-summary-glow]');
   const panel = document.querySelector<HTMLElement>('[data-assistant-glow]');
   const popup = document.querySelector<HTMLElement>('[data-assistant]');
-  if (!button || !panel || !popup) return;
+  if (!buttons.length || !panel || !popup) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mounts = new Map<HTMLElement, ShaderMount>();
@@ -59,7 +59,7 @@ export async function initSummaryGlow() {
     }
 
     // Supersample the small, bright contour before the browser downsamples it.
-    mount(button, {
+    buttons.forEach(button => mount(button, {
       ...base,
       u_colors: [...base.u_colors, [212 / 255, 157 / 255, 0, 1]],
       u_colorsCount: 3,
@@ -71,13 +71,13 @@ export async function initSummaryGlow() {
       u_pulse: .25,
       u_smoke: .3,
       u_smokeSize: .6,
-    }, 2814438.1, 128_000, 4);
+    }, 2814438.1, 128_000, 4));
 
     const updateMotion = () => {
       const open = popup.matches(':popover-open');
       // The larger shader is created once the panel has a measurable size.
       if (open && !mounts.has(panel)) mount(panel, base, 2479492.747, 1_200_000);
-      mounts.get(button)?.setSpeed(reducedMotion.matches ? 0 : 1);
+      buttons.forEach(button => mounts.get(button)?.setSpeed(reducedMotion.matches ? 0 : 1));
       mounts.get(panel)?.setSpeed(open && !reducedMotion.matches ? .4 : 0);
     };
 

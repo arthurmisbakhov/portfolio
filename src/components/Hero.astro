@@ -1,5 +1,6 @@
 ---
 import { contact, home, type Locale } from '../content/home';
+import AskAiButton from './AskAiButton.astro';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -17,6 +18,7 @@ const copy = home[lang];
         <img src="/icons/telegram.svg" width="20" height="20" alt="" />
         <span>{copy.telegram}</span>
       </a>
+      <AskAiButton placement="hero" />
       <a class="button button--secondary" href={contact.resume} target="_blank" rel="noopener noreferrer">
         {copy.resume}
       </a>
@@ -80,7 +82,8 @@ const copy = home[lang];
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 8px 12px;
+    height: 48px;
+    padding: 8px 16px;
     border-radius: 9999px;
     font-family: var(--geist), 'Geist Variable', sans-serif;
     font-size: var(--text-base);
@@ -117,7 +120,6 @@ const copy = home[lang];
 
   @media (max-width: 639px) {
     .hero { padding: 128px 20px 40px; }
-    .button { padding-block: 10px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
