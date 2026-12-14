@@ -62,6 +62,12 @@ The glass logo embeds the supplied [Kinescope video](https://kinescope.io/gJpPbY
 
 `src/scripts/background-video.ts` uses Kinescope's IFrame API for both videos. Frames stay transparent over their posters until the player reports actual playback, preventing the player's initial blank document from flashing white. Frames and video containers have black backgrounds; images being loaded are hidden until decoding completes. Transparent image layers keep their transparency after loading. The SEARADAR SVG viewBox is trimmed to its artwork bounds so the wordmark aligns with the description.
 
+## SEARADAR case page
+
+`/ru/searadar/` and `/searadar/` render `SearadarHero.astro` with the shared header. The name returns home; RU/EN switches between case routes. The homepage SEARADAR preview links to the corresponding case.
+
+The hero follows the [Paper case hero](https://app.paper.design/file/01M9H0KHBQSMEKHHN1RC18EVG6/Pa1/aCK): 100px vertical padding, a 210 × 40px logo frame, a centered 416px / 36px heading, a 32px gap, and a 1024 × 649px collage at the 1280px reference width. Mobile uses left-aligned text and logo, 12px gutters, and the homepage's web/phone composition without metrics. `SearadarVisual.astro` shares assets, positions, and the background video with the homepage; hero images load eagerly. Case copy is in `src/content/searadar.ts`. The page currently contains only the header and hero; the layout omits the homepage footer and navigation.
+
 ## Apphud case
 
 `src/components/ApphudCase.astro` follows the [desktop](https://app.paper.design/file/01M9H0KHBQSMEKHHN1RC18EVG6/Pa1/a35) and [mobile](https://app.paper.design/file/01M9H0KHBQSMEKHHN1RC18EVG6/Pa1/a1U) Apphud frames. It follows SEARADAR on both language routes. The supplied assets are in `public/images/apphud/`; localized copy is in `src/content/home.ts`. Both layouts use the Apphud description; the mobile design's leftover yacht description is corrected.

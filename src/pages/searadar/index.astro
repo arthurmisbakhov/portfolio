@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SearadarHero from '../../components/SearadarHero.astro';
+import { searadarCase } from '../../content/searadar';
+---
+
+<BaseLayout lang="en" title={searadarCase.en.title} description={searadarCase.en.heading} pagePath="searadar/" showFooter={false} showBottomNav={false}>
+  <SearadarHero lang="en" />
+</BaseLayout>
