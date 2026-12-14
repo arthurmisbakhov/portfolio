@@ -57,7 +57,7 @@ const copy = footer[lang];
     justify-content: space-between;
     gap: 128px;
     min-height: 480px;
-    padding: 40px max(24px, calc((100% - 1024px) / 2)) 34px;
+    padding: 40px 20px 20px;
     overflow: hidden;
     background: var(--black);
   }
@@ -206,6 +206,7 @@ const copy = footer[lang];
     justify-content: space-between;
     gap: 12px;
     width: 100%;
+    max-width: calc(1512px - 40px);
     font-size: var(--text-sm);
     line-height: var(--leading-relaxed);
     color: color-mix(in oklab, var(--white) 60%, transparent);
@@ -217,7 +218,8 @@ const copy = footer[lang];
   }
 
   @media (max-width: 767px) {
-    .footer { padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
+    .footer { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+    :global(body:has([data-bottom-nav])) .footer { padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
   }
 
   @media (prefers-reduced-motion: reduce) {

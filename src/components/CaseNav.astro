@@ -1,0 +1,73 @@
+---
+import type { Locale } from '../content/home';
+
+interface Props {
+  lang: Locale;
+  items: { id: string; label: string }[];
+}
+
+const { lang, items } = Astro.props;
+---
+
+<nav class="case-nav" data-case-nav aria-label={lang === 'ru' ? 'Разделы кейса' : 'Case sections'} inert>
+  <ul>
+    {items.map(item => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
+  </ul>
+</nav>
+
+<script>
+  import '../scripts/case-nav';
+</script>
+
+<style>
+  .case-nav {
+    position: fixed;
+    z-index: 10;
+    top: 50%;
+    left: max(20px, calc((100% - 1512px) / 2 + 20px));
+    width: 192px;
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(calc(-50% + 6px));
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+  }
+
+  .case-nav[data-visible] {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%);
+    pointer-events: auto;
+  }
+
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  a {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    padding-block: 4px;
+    color: color-mix(in oklab, var(--white) 50%, transparent);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  a:hover,
+  a[aria-current='location'] { color: var(--white); }
+  a:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; border-radius: 2px; }
+
+  :global(html:has([data-case-nav])) { scroll-behavior: smooth; }
+
+  @media (max-width: 1279px) {
+    .case-nav { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case-nav, a { transition: none; }
+    :global(html:has([data-case-nav])) { scroll-behavior: auto; }
+  }
+</style>
