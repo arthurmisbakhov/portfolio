@@ -3,8 +3,10 @@ import { home, type Locale } from '../content/home';
 import AskAiButton from './AskAiButton.astro';
 import AiAssistant from './AiAssistant.astro';
 
-interface Props { lang: Locale }
-const { lang } = Astro.props;
+interface Props { lang: Locale; pagePath?: string }
+const { lang, pagePath = '' } = Astro.props;
+const homePath = lang === 'ru' ? '/ru/' : '/';
+const homeLink = pagePath ? homePath : '';
 const copy = lang === 'ru'
   ? { projects: 'Проекты', about: 'Обо мне', contact: 'Контакты' }
   : { projects: 'Projects', about: 'About', contact: 'Contact' };
@@ -16,8 +18,8 @@ const copy = lang === 'ru'
   <nav class="bottom-nav__items" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
     <span class="bottom-nav__indicator" aria-hidden="true"></span>
     <AskAiButton label={home[lang].askAi} />
-    <a class="bottom-nav__item" href="#projects" data-nav-section="projects">{copy.projects}</a>
-    <a class="bottom-nav__item" href="#about" data-nav-section="about">{copy.about}</a>
+    <a class="bottom-nav__item" href={`${homeLink}#projects`} data-nav-section={pagePath ? undefined : 'projects'}>{copy.projects}</a>
+    <a class="bottom-nav__item" href={`${homeLink}#about`} data-nav-section={pagePath ? undefined : 'about'}>{copy.about}</a>
     <a class="bottom-nav__item" href="#contact" data-nav-section="contact">{copy.contact}</a>
   </nav>
 </div>

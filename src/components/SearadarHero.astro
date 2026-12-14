@@ -7,7 +7,7 @@ interface Props { lang: Locale }
 const { lang } = Astro.props;
 ---
 
-<section class="searadar-hero" aria-labelledby="searadar-title">
+<section id="case-intro" class="searadar-hero" aria-labelledby="searadar-title">
   <div class="searadar-hero__intro">
     <img class="searadar-hero__logo" src="/images/searadar/logo-01.svg" width="168" height="32" alt="SEARADAR" fetchpriority="high" />
     <h1 id="searadar-title">{searadarCase[lang].heading}</h1>

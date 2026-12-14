@@ -1,11 +1,21 @@
 ---
 import type { Locale } from '../content/home';
 import { searadarStory } from '../content/searadar-story';
+import CaseNav from './CaseNav.astro';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const copy = searadarStory[lang];
+const navigationLabels: Record<string, string> = lang === 'ru'
+  ? { 'personal-selections': 'Подборки яхт', marketing: 'Коммуникации' }
+  : { 'personal-selections': 'Yacht selections', marketing: 'Communications' };
+const navigation = [
+  { id: 'case-intro', label: lang === 'ru' ? 'Введение' : 'Intro' },
+  ...copy.sections.map(section => ({ id: `case-${section.id}`, label: navigationLabels[section.id] ?? section.heading })),
+];
 ---
+
+<CaseNav lang={lang} items={navigation} />
 
 <article class="searadar-story">
   <div class="searadar-story__context">
