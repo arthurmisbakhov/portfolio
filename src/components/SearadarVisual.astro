@@ -1,0 +1,120 @@
+---
+import { searadar, type Locale } from '../content/home';
+
+interface Props { lang: Locale; hero?: boolean }
+const { lang, hero = false } = Astro.props;
+const copy = searadar[lang];
+const videoUrl = 'https://kinescope.io/embed/gJpPbYfZVP2cpEYavarWmy';
+const posterUrl = 'https://kinescope.io/gJpPbYfZVP2cpEYavarWmy/poster/sm.jpg';
+---
+
+<div class:list={['searadar__canvas', { 'searadar__canvas--hero': hero }]}>
+  <div class="searadar__glass" aria-hidden="true" data-case-video>
+    <div class="searadar__glass-ratio">
+      <img src={posterUrl} alt="" loading={hero ? 'eager' : 'lazy'} decoding="async" />
+      <iframe id={hero ? 'searadar-hero-video' : 'searadar-video'} data-background-video={videoUrl} data-desktop-only title={copy.videoTitle} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" allowfullscreen tabindex="-1"></iframe>
+    </div>
+  </div>
+  <div class="searadar__web" role="img" aria-label={copy.webAlt}></div>
+  <img class="searadar__assistant" src="/images/searadar/img-010.webp" width="800" height="732" alt={copy.assistantAlt} loading={hero ? 'eager' : 'lazy'} decoding="async" />
+  {!hero && <>
+    <div class="searadar__metric searadar__metric--engagement">
+      <span class="searadar__value">+20%</span>
+      <p>{copy.engagement}</p>
+    </div>
+    <div class="searadar__metric searadar__metric--revenue">
+      <span class="searadar__value">+10%</span>
+      <p>{copy.revenue}</p>
+    </div>
+  </>}
+  <img class="searadar__phone" src="/images/searadar/img-009.webp" width="530" height="1060" alt={copy.phoneAlt} loading={hero ? 'eager' : 'lazy'} decoding="async" />
+</div>
+
+<style>
+  p { margin: 0; }
+  .searadar__canvas { container-type: inline-size; position: relative; aspect-ratio: 1024 / 754; isolation: isolate; }
+  .searadar__web, .searadar__assistant, .searadar__phone, .searadar__glass { position: absolute; pointer-events: none; }
+  .searadar__web {
+    left: calc(8 / 1024 * 100%);
+    top: calc(8 / 1024 * 100cqw);
+    width: calc(578 / 1024 * 100%);
+    height: calc(529 / 1024 * 100cqw);
+    background: url('/images/searadar/img-011.webp') 77.5% 72.727% / 106.92% no-repeat;
+  }
+  .searadar__assistant {
+    left: calc(681 / 1024 * 100%);
+    top: calc(17 / 1024 * 100cqw);
+    width: calc(296 / 1024 * 100%);
+    height: auto;
+  }
+  .searadar__phone {
+    right: calc(288 / 1024 * 100%);
+    top: calc(152 / 1024 * 100cqw);
+    width: calc(239 / 1024 * 100%);
+    height: auto;
+    z-index: 1;
+  }
+  .searadar__glass {
+    left: calc(691 / 1024 * 100%);
+    top: calc(312 / 1024 * 100cqw);
+    width: calc(276 / 1024 * 100%);
+    overflow: clip;
+    background: var(--black);
+  }
+  .searadar__glass-ratio { position: relative; padding-top: 89.78%; width: 100%; }
+  .searadar__glass img, .searadar__glass iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: contain;
+  }
+  .searadar__glass iframe:not([src]) { display: none; }
+  .searadar__glass iframe { opacity: 0; }
+  .searadar__glass iframe[data-playing] { opacity: 1; }
+  .searadar__metric { position: absolute; display: flex; align-items: center; gap: 12px; }
+  .searadar__metric--revenue { left: calc(135 / 1024 * 100%); top: calc(571 / 1024 * 100cqw); }
+  .searadar__metric--engagement { left: calc(399 / 1024 * 100%); top: calc(671 / 1024 * 100cqw); }
+  .searadar__value {
+    flex-shrink: 0;
+    font-family: var(--lt-amber-condensed), sans-serif;
+    font-size: clamp(36px, 4.6875cqw, 48px);
+    font-weight: var(--font-weight-semibold);
+    font-stretch: condensed;
+    line-height: var(--leading-tight);
+    white-space: nowrap;
+  }
+  .searadar__metric p { font-size: clamp(14px, 1.5625cqw, 16px); line-height: var(--leading-normal); }
+  .searadar__metric--revenue p { width: 201px; }
+  .searadar__metric--engagement p { width: 307px; }
+
+  .searadar__canvas--hero { width: 100%; aspect-ratio: 1024 / 649; }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .searadar__metric { gap: 8px; }
+    .searadar__metric--revenue p { width: 170px; }
+    .searadar__metric--engagement p { width: 245px; }
+  }
+  @media (max-width: 767px) {
+    .searadar__canvas { aspect-ratio: 376 / 666; }
+    .searadar__canvas--hero { aspect-ratio: 376 / 480; }
+    .searadar__assistant, .searadar__glass { display: none; }
+    .searadar__web { left: 0; top: 0; width: 100%; height: calc(345 / 376 * 100cqw); }
+    .searadar__phone { right: calc(4 / 376 * 100%); top: calc(98 / 376 * 100cqw); width: calc(184 / 376 * 100%); }
+    .searadar__metric { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .searadar__metric--revenue { left: 0; top: calc(375 / 376 * 100cqw); }
+    .searadar__metric--engagement { left: calc(82 / 376 * 100%); top: calc(520 / 376 * 100cqw); right: 0; }
+    .searadar__value { font-size: var(--text-6xl); }
+    .searadar__metric p { font-size: var(--text-base); max-width: 100%; }
+    .searadar__metric--revenue p { width: 201px; max-width: 52cqw; }
+    .searadar__metric--engagement p { width: 307px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .searadar__glass iframe { display: none; }
+  }
+  @media (max-width: 374px) {
+    .searadar__canvas:not(.searadar__canvas--hero) { aspect-ratio: 376 / 738; }
+    .searadar__metric--engagement { top: calc(520 / 376 * 100cqw + 56px); }
+  }
+</style>

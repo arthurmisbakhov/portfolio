@@ -1,8 +1,8 @@
 ---
 import { contact, home, type Locale } from '../content/home';
 
-interface Props { lang: Locale }
-const { lang } = Astro.props;
+interface Props { lang: Locale; pagePath?: string }
+const { lang, pagePath = '' } = Astro.props;
 const copy = home[lang];
 ---
 
@@ -14,8 +14,8 @@ const copy = home[lang];
         {copy.resume}
       </a>
       <nav class="header__languages" aria-label={lang === 'ru' ? 'Язык сайта' : 'Site language'}>
-        <a href="/ru/" lang="ru" hreflang="ru" aria-label="Русский" aria-current={lang === 'ru' ? 'page' : undefined}>RU</a>
-        <a href="/" lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+        <a href={`/ru/${pagePath}`} lang="ru" hreflang="ru" aria-label="Русский" aria-current={lang === 'ru' ? 'page' : undefined}>RU</a>
+        <a href={`/${pagePath}`} lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
       </nav>
     </div>
   </div>

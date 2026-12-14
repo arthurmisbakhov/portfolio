@@ -11,9 +11,12 @@ interface Props {
   lang: Locale;
   title: string;
   description: string;
+  pagePath?: string;
+  showFooter?: boolean;
+  showBottomNav?: boolean;
 }
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, pagePath = '', showFooter = true, showBottomNav = true } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL('/og.webp', Astro.site);
 const imageAlt = lang === 'ru'
@@ -29,9 +32,9 @@ const imageAlt = lang === 'ru'
     <meta name="description" content={description} />
     <meta name="theme-color" content="#000000" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={new URL('/', Astro.site)} />
-    <link rel="alternate" hreflang="ru" href={new URL('/ru/', Astro.site)} />
-    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(`/${pagePath}`, Astro.site)} />
+    <link rel="alternate" hreflang="ru" href={new URL(`/ru/${pagePath}`, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(`/${pagePath}`, Astro.site)} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={title} />
     <meta property="og:title" content={title} />
@@ -60,10 +63,10 @@ const imageAlt = lang === 'ru'
     <title>{title}</title>
   </head>
   <body>
-    <Header lang={lang} />
+    <Header lang={lang} pagePath={pagePath} />
     <main><slot /></main>
-    <Footer lang={lang} />
-    <BottomNav lang={lang} />
+    {showFooter && <Footer lang={lang} />}
+    {showBottomNav && <BottomNav lang={lang} />}
     <script>
       import '../scripts/background-video';
     </script>
