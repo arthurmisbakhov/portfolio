@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 
 <section class="searadar-hero" aria-labelledby="searadar-title">
   <div class="searadar-hero__intro">
-    <img class="searadar-hero__logo" src="/images/searadar/logo-01.svg" width="210" height="40" alt="SEARADAR" fetchpriority="high" />
+    <img class="searadar-hero__logo" src="/images/searadar/logo-01.svg" width="168" height="32" alt="SEARADAR" fetchpriority="high" />
     <h1 id="searadar-title">{searadarCase[lang].heading}</h1>
   </div>
   <SearadarVisual lang={lang} hero />
@@ -20,26 +20,26 @@ const { lang } = Astro.props;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 32px;
+    gap: 40px;
     width: 100%;
     max-width: var(--container-7xl);
     margin-inline: auto;
-    padding: 100px 10%;
+    padding: 100px 10% 20px;
   }
   .searadar-hero__intro {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    width: 416px;
+    width: 450px;
     max-width: 100%;
     text-align: center;
   }
-  .searadar-hero__logo { width: 210px; height: 40px; object-fit: contain; }
+  .searadar-hero__logo { width: 168px; height: 32px; object-fit: contain; }
   h1 {
     margin: 0;
     font-family: var(--lt-amber-condensed), sans-serif;
-    font-size: var(--text-4xl);
+    font-size: var(--text-5xl);
     font-weight: var(--font-weight-semibold);
     font-stretch: condensed;
     line-height: var(--leading-snug);
@@ -49,8 +49,8 @@ const { lang } = Astro.props;
   @media (min-width: 1280px) { .searadar-hero { padding-inline: 128px; } }
   @media (min-width: 768px) and (max-width: 1023px) { .searadar-hero { padding-inline: 6%; } }
   @media (max-width: 767px) {
-    .searadar-hero { max-width: 480px; align-items: flex-start; padding: 64px 12px 40px; }
-    .searadar-hero__intro { align-items: flex-start; text-align: left; }
+    .searadar-hero { max-width: 480px; padding: 40px 12px; }
+    .searadar-hero__intro { width: 100%; align-items: flex-start; text-align: left; }
     .searadar-hero__logo { object-position: left center; }
     h1 { text-wrap: pretty; }
   }

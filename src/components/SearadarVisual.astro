@@ -9,12 +9,12 @@ const posterUrl = 'https://kinescope.io/gJpPbYfZVP2cpEYavarWmy/poster/sm.jpg';
 ---
 
 <div class:list={['searadar__canvas', { 'searadar__canvas--hero': hero }]}>
-  <div class="searadar__glass" aria-hidden="true" data-case-video>
+  {!hero && <div class="searadar__glass" aria-hidden="true" data-case-video>
     <div class="searadar__glass-ratio">
-      <img src={posterUrl} alt="" loading={hero ? 'eager' : 'lazy'} decoding="async" />
-      <iframe id={hero ? 'searadar-hero-video' : 'searadar-video'} data-background-video={videoUrl} data-desktop-only title={copy.videoTitle} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" allowfullscreen tabindex="-1"></iframe>
+      <img src={posterUrl} alt="" loading="lazy" decoding="async" />
+      <iframe id="searadar-video" data-background-video={videoUrl} data-desktop-only title={copy.videoTitle} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" allowfullscreen tabindex="-1"></iframe>
     </div>
-  </div>
+  </div>}
   <div class="searadar__web" role="img" aria-label={copy.webAlt}></div>
   <img class="searadar__assistant" src="/images/searadar/img-010.webp" width="800" height="732" alt={copy.assistantAlt} loading={hero ? 'eager' : 'lazy'} decoding="async" />
   {!hero && <>
@@ -89,7 +89,27 @@ const posterUrl = 'https://kinescope.io/gJpPbYfZVP2cpEYavarWmy/poster/sm.jpg';
   .searadar__metric--revenue p { width: 201px; }
   .searadar__metric--engagement p { width: 307px; }
 
-  .searadar__canvas--hero { width: 100%; aspect-ratio: 1024 / 649; }
+  .searadar__canvas--hero { width: 100%; max-width: 800px; aspect-ratio: 800 / 555; }
+  .searadar__canvas--hero .searadar__web {
+    left: 0;
+    top: 0;
+    width: calc(524 / 800 * 100%);
+    height: calc(479 / 800 * 100cqw);
+  }
+  .searadar__canvas--hero .searadar__assistant {
+    left: auto;
+    right: calc(172 / 800 * 100%);
+    top: calc(295 / 800 * 100cqw);
+    width: calc(242 / 800 * 100%);
+    height: calc(221 / 800 * 100cqw);
+  }
+  .searadar__canvas--hero .searadar__phone {
+    right: 0;
+    top: 0;
+    width: calc(239 / 800 * 100%);
+    height: calc(479 / 800 * 100cqw);
+    object-fit: contain;
+  }
 
   @media (min-width: 768px) and (max-width: 1023px) {
     .searadar__metric { gap: 8px; }
@@ -98,7 +118,7 @@ const posterUrl = 'https://kinescope.io/gJpPbYfZVP2cpEYavarWmy/poster/sm.jpg';
   }
   @media (max-width: 767px) {
     .searadar__canvas { aspect-ratio: 376 / 666; }
-    .searadar__canvas--hero { aspect-ratio: 376 / 480; }
+    .searadar__canvas--hero { aspect-ratio: 376 / 296; }
     .searadar__assistant, .searadar__glass { display: none; }
     .searadar__web { left: 0; top: 0; width: 100%; height: calc(345 / 376 * 100cqw); }
     .searadar__phone { right: calc(4 / 376 * 100%); top: calc(98 / 376 * 100cqw); width: calc(184 / 376 * 100%); }
@@ -109,6 +129,21 @@ const posterUrl = 'https://kinescope.io/gJpPbYfZVP2cpEYavarWmy/poster/sm.jpg';
     .searadar__metric p { font-size: var(--text-base); max-width: 100%; }
     .searadar__metric--revenue p { width: 201px; max-width: 52cqw; }
     .searadar__metric--engagement p { width: 307px; }
+    .searadar__canvas--hero .searadar__web {
+      width: calc(276 / 376 * 100%);
+      height: calc(253 / 376 * 100cqw);
+    }
+    .searadar__canvas--hero .searadar__assistant {
+      display: block;
+      right: calc(100 / 376 * 100%);
+      top: calc(169 / 376 * 100cqw);
+      width: calc(123 / 376 * 100%);
+      height: calc(113 / 376 * 100cqw);
+    }
+    .searadar__canvas--hero .searadar__phone {
+      width: calc(126 / 376 * 100%);
+      height: calc(253 / 376 * 100cqw);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .searadar__glass iframe { display: none; }

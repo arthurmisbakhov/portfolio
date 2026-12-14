@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SearadarHero from '../../../components/SearadarHero.astro';
+import SearadarContent from '../../../components/SearadarContent.astro';
 import { searadarCase } from '../../../content/searadar';
 ---
 
-<BaseLayout lang="ru" title={searadarCase.ru.title} description={searadarCase.ru.heading} pagePath="searadar/" showFooter={false} showBottomNav={false}>
+<BaseLayout lang="ru" title={searadarCase.ru.title} description={searadarCase.ru.heading} pagePath="searadar/" showBottomNav={false}>
   <SearadarHero lang="ru" />
+  <SearadarContent lang="ru" />
 </BaseLayout>

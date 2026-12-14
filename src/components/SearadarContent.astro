@@ -1,0 +1,139 @@
+---
+import type { Locale } from '../content/home';
+import { searadarStory } from '../content/searadar-story';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const copy = searadarStory[lang];
+---
+
+<article class="searadar-story">
+  <div class="searadar-story__context">
+    <section class="searadar-story__copy" aria-labelledby="case-context">
+      <h2 id="case-context">{copy.contextHeading}</h2>
+      {copy.context.map(paragraph => <p>{paragraph}</p>)}
+    </section>
+    <section class="searadar-story__copy" aria-labelledby="case-responsibilities">
+      <h2 id="case-responsibilities">{copy.responsibilitiesHeading}</h2>
+      <p>{copy.responsibilities}</p>
+    </section>
+  </div>
+
+  <div class="searadar-story__goal"><p>{copy.goal}</p></div>
+
+  {copy.sections.map(section =>
+    <section class:list={['searadar-story__section', { 'searadar-story__section--branding': section.id === 'branding' }]} aria-labelledby={`case-${section.id}`}>
+      <div class="searadar-story__copy searadar-story__intro">
+        <h2 id={`case-${section.id}`}>{section.heading}</h2>
+        {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+      </div>
+      {Array.from({ length: section.images }, (_, imageIndex) => <>
+        <figure>
+          <div class="searadar-story__placeholder" aria-hidden="true"></div>
+          <figcaption>{copy.caption}</figcaption>
+        </figure>
+        {imageIndex === 0 && section.afterFirstImage && <div class="searadar-story__copy searadar-story__detail">
+          <p>{section.afterFirstImage}</p>
+        </div>}
+      </>)}
+    </section>
+  )}
+</article>
+
+<style>
+  .searadar-story {
+    width: 100%;
+    max-width: var(--container-7xl);
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+  }
+  .searadar-story__context,
+  .searadar-story__section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding-inline: 10%;
+  }
+  .searadar-story__context { padding-block: 20px 60px; }
+  .searadar-story__section { padding-block: 40px 80px; }
+  .searadar-story__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 600px;
+    max-width: 100%;
+  }
+  .searadar-story__intro { padding-top: 20px; }
+  .searadar-story__detail { padding-top: 40px; }
+  h2, p, figure { margin: 0; }
+  h2 {
+    font-family: var(--lt-amber-condensed), sans-serif;
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-semibold);
+    font-stretch: condensed;
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-normal);
+  }
+  p { font-size: var(--text-base); line-height: var(--leading-relaxed); }
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 800px;
+    max-width: 100%;
+  }
+  .searadar-story__placeholder {
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    background: var(--gray-200);
+    border-radius: var(--radius-3xl);
+  }
+  figcaption {
+    font-size: var(--text-xs);
+    line-height: var(--leading-relaxed);
+    color: color-mix(in oklab, var(--white) 60%, transparent);
+    text-align: center;
+  }
+  .searadar-story__goal { padding: 60px 10%; }
+  .searadar-story__goal p {
+    width: 800px;
+    max-width: 100%;
+    margin-inline: auto;
+    font-family: var(--lt-amber-condensed), sans-serif;
+    font-size: var(--text-4xl);
+    font-weight: var(--font-weight-semibold);
+    font-stretch: condensed;
+    line-height: var(--leading-snug);
+    text-align: center;
+    text-wrap: balance;
+  }
+  @media (min-width: 768px) {
+    .searadar-story__section--branding { padding-bottom: 200px; }
+  }
+  @media (min-width: 1280px) {
+    .searadar-story__context,
+    .searadar-story__section,
+    .searadar-story__goal { padding-inline: 128px; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .searadar-story__context,
+    .searadar-story__section,
+    .searadar-story__goal { padding-inline: 6%; }
+  }
+  @media (max-width: 767px) {
+    .searadar-story__context,
+    .searadar-story__section,
+    .searadar-story__goal { padding-inline: 12px; }
+    .searadar-story__copy,
+    figure { width: 100%; }
+    .searadar-story__context { padding-block: 0 40px; }
+    .searadar-story__section { padding-block: 40px; gap: 24px; }
+    .searadar-story__section--branding { padding-bottom: 120px; }
+    .searadar-story__intro { padding-top: 0; }
+    .searadar-story__detail { padding-top: 16px; }
+    .searadar-story__goal p { width: 100%; text-align: left; text-wrap: pretty; }
+    figcaption { text-align: left; }
+    .searadar-story__placeholder { border-radius: var(--radius-2xl); }
+  }
+</style>
