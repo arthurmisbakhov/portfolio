@@ -4,7 +4,7 @@ interface StorySection {
   id: string;
   heading: string;
   paragraphs: string[];
-  images: Array<{ src: string; alt: string; width: number; height: number } | null>;
+  images: Array<{ src: string; alt: string; width: number; height: number; caption?: string } | null>;
   afterFirstImage?: string;
 }
 
@@ -17,6 +17,8 @@ interface SearadarStory {
 }
 
 const webAppImage = { src: '/images/searadar/sr-01.webp', width: 1200, height: 874 };
+const searchImage = { src: '/images/searadar/sr-02.webp', width: 1200, height: 658 };
+const yachtImage = { src: '/images/searadar/sr-03.webp', width: 1200, height: 658 };
 const brandingImage = { src: '/images/searadar/branding.webp', width: 1232, height: 1521 };
 
 export const searadarStory = {
@@ -33,7 +35,11 @@ export const searadarStory = {
         id: 'web-app',
         heading: 'Веб-приложение',
         paragraphs: ['Я переработал главную страницу, поиск, страницу яхты, бронирование, оплату и личный кабинет. Работа затронула не только внешний вид экранов, но и многие сценарии внутри продукта.'],
-        images: [{ ...webAppImage, alt: 'Главная страница SEARADAR с поиском яхт' }, null, null],
+        images: [
+          { ...webAppImage, alt: 'Главная страница SEARADAR с поиском яхт' },
+          { ...yachtImage, alt: 'Фотографии яхты, доступные даты и расчёт стоимости аренды на компьютере и телефоне', caption: 'Карточка яхты и условия чартера' },
+          { ...searchImage, alt: 'Список яхт с ценами и фильтрами на компьютере и телефоне', caption: 'Результаты поиска яхт и фильтры' },
+        ],
         afterFirstImage: 'Основное внимание уделял пути от поиска до оплаты. Важно было помочь пользователю сравнить яхты, разобраться в условиях аренды и пройти бронирование без лишних шагов.',
       },
       {
@@ -87,7 +93,11 @@ export const searadarStory = {
         id: 'web-app',
         heading: 'Web app',
         paragraphs: ['I redesigned the homepage, search, yacht details, booking, payment, and user account. The work went beyond the visual design of individual screens to improve many of the product’s user journeys.'],
-        images: [{ ...webAppImage, alt: 'SEARADAR homepage with yacht search' }, null, null],
+        images: [
+          { ...webAppImage, alt: 'SEARADAR homepage with yacht search' },
+          { ...yachtImage, alt: 'Yacht photos, available dates and price breakdown on desktop and mobile', caption: 'Yacht details and charter terms' },
+          { ...searchImage, alt: 'Yacht listings with prices and filters on desktop and mobile', caption: 'Yacht search results and filters' },
+        ],
         afterFirstImage: 'I focused on the journey from search to payment. The aim was to help users compare yachts, understand charter terms, and complete a booking without unnecessary steps.',
       },
       {
