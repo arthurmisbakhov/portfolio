@@ -7,8 +7,8 @@ interface Props { lang: Locale }
 const { lang } = Astro.props;
 const copy = searadarStory[lang];
 const navigationLabels: Record<string, string> = lang === 'ru'
-  ? { 'personal-selections': 'Подборки яхт', marketing: 'Коммуникации' }
-  : { 'personal-selections': 'Yacht selections', marketing: 'Communications' };
+  ? { 'personal-selections': 'Подборки яхт' }
+  : { 'personal-selections': 'Yacht selections' };
 const navigation = [
   { id: 'case-intro', label: lang === 'ru' ? 'Введение' : 'Intro' },
   ...copy.sections.map(section => ({ id: `case-${section.id}`, label: navigationLabels[section.id] ?? section.heading })),
@@ -23,13 +23,9 @@ const navigation = [
       <h2 id="case-context">{copy.contextHeading}</h2>
       {copy.context.map(paragraph => <p>{paragraph}</p>)}
     </section>
-    <section class="searadar-story__copy" aria-labelledby="case-responsibilities">
-      <h2 id="case-responsibilities">{copy.responsibilitiesHeading}</h2>
-      <p>{copy.responsibilities}</p>
-    </section>
   </div>
 
-  <div class="searadar-story__goal"><p>{copy.goal}</p></div>
+  <div class="searadar-story__goal"><p>{lang === 'ru' ? <>Главная задача была сделать поиск и бронирование<br class="searadar-story__goal-break" /> яхт проще и удобнее</> : copy.goal}</p></div>
 
   {copy.sections.map(section =>
     <section class:list={['searadar-story__section', { 'searadar-story__section--branding': section.id === 'branding' }]} aria-labelledby={`case-${section.id}`}>
@@ -37,10 +33,12 @@ const navigation = [
         <h2 id={`case-${section.id}`}>{section.heading}</h2>
         {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
       </div>
-      {Array.from({ length: section.images }, (_, imageIndex) => <>
+      {section.images.map((image, imageIndex) => <>
         <figure>
-          <div class="searadar-story__placeholder" aria-hidden="true"></div>
-          <figcaption>{copy.caption}</figcaption>
+          {image ? <img {...image} loading="lazy" decoding="async" /> : <>
+            <div class="searadar-story__placeholder" aria-hidden="true"></div>
+            <figcaption>{copy.caption}</figcaption>
+          </>}
         </figure>
         {imageIndex === 0 && section.afterFirstImage && <div class="searadar-story__copy searadar-story__detail">
           <p>{section.afterFirstImage}</p>
@@ -93,6 +91,7 @@ const navigation = [
     width: 800px;
     max-width: 100%;
   }
+  figure img { width: 100%; height: auto; }
   .searadar-story__placeholder {
     width: 100%;
     aspect-ratio: 5 / 3;
@@ -120,6 +119,7 @@ const navigation = [
   }
   @media (min-width: 768px) {
     .searadar-story__section--branding { padding-bottom: 200px; }
+    .searadar-story__goal p { width: 1024px; text-wrap: normal; }
   }
   @media (min-width: 1280px) {
     .searadar-story__context,
@@ -132,6 +132,7 @@ const navigation = [
     .searadar-story__goal { padding-inline: 6%; }
   }
   @media (max-width: 767px) {
+    .searadar-story__goal-break { display: none; }
     .searadar-story__context,
     .searadar-story__section,
     .searadar-story__goal { padding-inline: 12px; }
