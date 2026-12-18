@@ -35,7 +35,10 @@ const navigation = [
       </div>
       {section.images.map((image, imageIndex) => <>
         <figure>
-          {image ? <img {...image} loading="lazy" decoding="async" /> : <>
+          {image ? <>
+            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+            {image.caption && <figcaption>{image.caption}</figcaption>}
+          </> : <>
             <div class="searadar-story__placeholder" aria-hidden="true"></div>
             <figcaption>{copy.caption}</figcaption>
           </>}
