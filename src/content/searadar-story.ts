@@ -19,6 +19,11 @@ interface SearadarStory {
 const webAppImage = { src: '/images/searadar/sr-01.webp', width: 1200, height: 874 };
 const searchImage = { src: '/images/searadar/sr-02.webp', width: 1200, height: 658 };
 const yachtImage = { src: '/images/searadar/sr-03.webp', width: 1200, height: 658 };
+const selectionsImage = { src: '/images/searadar/selections.webp', width: 1200, height: 874 };
+const quizMobileImage = { src: '/images/searadar/sr-quiz-01.webp', width: 1200, height: 728 };
+const quizDesktopImage = { src: '/images/searadar/sr-quiz-02.webp', width: 1200, height: 775 };
+const appHomeImage = { src: '/images/searadar/app-01.webp', width: 1200, height: 728 };
+const appBookingImage = { src: '/images/searadar/app-02.webp', width: 1200, height: 728 };
 const brandingImage = { src: '/images/searadar/branding.webp', width: 1232, height: 1521 };
 
 export const searadarStory = {
@@ -36,7 +41,7 @@ export const searadarStory = {
         heading: 'Веб-приложение',
         paragraphs: ['Я переработал главную страницу, поиск, страницу яхты, бронирование, оплату и личный кабинет. Работа затронула не только внешний вид экранов, но и многие сценарии внутри продукта.'],
         images: [
-          { ...webAppImage, alt: 'Главная страница SEARADAR с поиском яхт' },
+          { ...webAppImage, alt: 'Главная страница SEARADAR с поиском яхт', caption: 'Главная страница и поиск яхт' },
           { ...yachtImage, alt: 'Фотографии яхты, доступные даты и расчёт стоимости аренды на компьютере и телефоне', caption: 'Карточка яхты и условия чартера' },
           { ...searchImage, alt: 'Список яхт с ценами и фильтрами на компьютере и телефоне', caption: 'Результаты поиска яхт и фильтры' },
         ],
@@ -49,7 +54,7 @@ export const searadarStory = {
           'Персональные подборки были одним из путей к бронированию внутри веб-приложения. Пользователь проходил квиз, рассказывал о планах и оставлял заявку. Затем получал ссылку на подборку яхт под свой запрос в WhatsApp или по почте.',
           'Я работал над интерфейсом подборки и дальнейшими шагами: просмотром предложений, выбором яхты и переходом к бронированию.',
         ],
-        images: [null, null],
+        images: [{ ...selectionsImage, alt: 'Катамараны в Хорватии и Греции с ценами и вариантами маршрутов', caption: 'Персональная подборка яхт и маршрутов' }],
       },
       {
         id: 'quiz',
@@ -58,7 +63,10 @@ export const searadarStory = {
           'Через квизы сервис собирал информацию для персональных подборок. Пользователи переходили в них из рекламы, соцсетей и email-рассылок, отвечали на вопросы о поездке и оставляли контакты.',
           'Работа с квизами шла постоянно. Вместе с командой мы пробовали разные вопросы, их порядок и варианты подачи, проверяли, как изменения влияют на конверсию и удержание пользователей.',
         ],
-        images: [null, null],
+        images: [
+          { ...quizMobileImage, alt: 'Выбор направления и типа яхты в квизе на телефоне', caption: 'Выбор направления и типа яхты' },
+          { ...quizDesktopImage, alt: 'Выбор дат путешествия в квизе на компьютере', caption: 'Календарь и гибкие даты поездки' },
+        ],
       },
       {
         id: 'mobile-app',
@@ -67,7 +75,10 @@ export const searadarStory = {
           'Я работал над MVP приложения для пользователей, которые уже бронировали через SEARADAR. Главной задачей было сократить количество шагов и сделать повторное бронирование проще.',
           'В приложении также были квиз, бонусная программа и акции. Я проектировал эти разделы и их связь с основным сценарием бронирования.',
         ],
-        images: [null, null],
+        images: [
+          { ...appHomeImage, alt: 'Баланс Boatcoins и статус бронирования на главном экране приложения', caption: 'Баланс Boatcoins и главный экран приложения' },
+          { ...appBookingImage, alt: 'Детали бронирования и график платежей', caption: 'Детали бронирования и график платежей' },
+        ],
       },
       {
         id: 'branding',
@@ -94,7 +105,7 @@ export const searadarStory = {
         heading: 'Web app',
         paragraphs: ['I redesigned the homepage, search, yacht details, booking, payment, and user account. The work went beyond the visual design of individual screens to improve many of the product’s user journeys.'],
         images: [
-          { ...webAppImage, alt: 'SEARADAR homepage with yacht search' },
+          { ...webAppImage, alt: 'SEARADAR homepage with yacht search', caption: 'Homepage and yacht search' },
           { ...yachtImage, alt: 'Yacht photos, available dates and price breakdown on desktop and mobile', caption: 'Yacht details and charter terms' },
           { ...searchImage, alt: 'Yacht listings with prices and filters on desktop and mobile', caption: 'Yacht search results and filters' },
         ],
@@ -107,7 +118,7 @@ export const searadarStory = {
           'Personalized selections were one route to booking within the web app. Users completed a quiz, shared their travel plans, and submitted a request. They then received a link to a selection of yachts matching their needs via WhatsApp or email.',
           'I worked on the selection interface and the next steps: reviewing offers, choosing a yacht, and moving on to booking.',
         ],
-        images: [null, null],
+        images: [{ ...selectionsImage, alt: 'Catamarans in Croatia and Greece with prices and suggested routes', caption: 'Personalized yacht selection and suggested routes' }],
       },
       {
         id: 'quiz',
@@ -116,7 +127,10 @@ export const searadarStory = {
           'Quizzes collected the information needed for personalized selections. Users arrived from ads, social media, and email campaigns, answered questions about their trip, and left their contact details.',
           'We continuously refined the quizzes. Together with the team, I tested different questions, their order, and presentation, checking how the changes affected conversion and user retention.',
         ],
-        images: [null, null],
+        images: [
+          { ...quizMobileImage, alt: 'Choosing a destination and yacht type in the mobile quiz', caption: 'Destination and yacht type selection' },
+          { ...quizDesktopImage, alt: 'Selecting travel dates in the desktop quiz', caption: 'Calendar and flexible travel dates' },
+        ],
       },
       {
         id: 'mobile-app',
@@ -125,7 +139,10 @@ export const searadarStory = {
           'I worked on an MVP app for customers who had already booked through SEARADAR. The main goal was to reduce the number of steps and make repeat bookings easier.',
           'The app also included a quiz, a loyalty program, and promotions. I designed these sections and how they connected to the main booking journey.',
         ],
-        images: [null, null],
+        images: [
+          { ...appHomeImage, alt: 'Boatcoins balance and booking status on the app home screen', caption: 'Boatcoins balance and app home screen' },
+          { ...appBookingImage, alt: 'Booking details and payment schedule', caption: 'Booking details and payment schedule' },
+        ],
       },
       {
         id: 'branding',
