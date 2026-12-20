@@ -1,0 +1,1 @@
+{"name":"portfolio-assistant","compatibilityDate":"2026-12-20","observability":{"enabled":true,"redactQueryString":true,"traces":{"enabled":true,"headSamplingRate":0.05}},"workersDev":true,"env":{"AI":{"type":"ai"},"CHAT_LIMIT":{"type":"rate-limit","namespace":"61472","simple":{"limit":6,"period":60}}},"manifest":{"type":"partial","mainModule":"index.js","modules":{}}}
