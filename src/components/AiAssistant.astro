@@ -1,4 +1,5 @@
 ---
+import { tools } from '../content/about';
 import { assistant } from '../content/assistant';
 import type { Locale } from '../content/home';
 import AiAvatar from './AiAvatar.astro';
@@ -15,16 +16,39 @@ const copy = assistant[Astro.props.lang];
         <AiAvatar animations={['idle', 'eyes-blink', 'eyes-moving01', 'eyes-moving02', 'body-moving']} width={55} height={60} />
       </div>
       <p class="assistant__greeting">{copy.greeting}</p>
-      <div class="assistant__suggestions" data-assistant-suggestions>
-        {copy.suggestions.map(question => <button class="assistant__suggestion" type="button" data-assistant-question>{question}</button>)}
-      </div>
       <div class="assistant__messages" data-assistant-messages role="log" aria-label={copy.messages} aria-live="polite" aria-relevant="additions text"></div>
+      <div class="assistant__suggestions" data-assistant-suggestions>
+        {copy.suggestions.map(item => (
+          <div>
+            <button class="assistant__suggestion" type="button" data-assistant-question>{item.question}</button>
+            <template>
+              <div class="assistant__answer">
+                {item.answer.map(text => (
+                  <p>{text.split(/\b(Codex|Paper)\b/).map(part => {
+                    const tool = tools.find(tool => tool.name === part);
+                    return tool
+                      ? <span class="assistant__tool"><img src={`/images/about/${tool.icon}.svg`} width="20" height="20" alt="" />{part}</span>
+                      : part;
+                  })}</p>
+                ))}
+                {item.card && (
+                  <a class="assistant__case" href={item.card.href}>
+                    <img src="/images/searadar/sr-01.webp" width="72" height="54" alt="" />
+                    <span><strong>SEARADAR</strong><br />{item.card.description}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </template>
+          </div>
+        ))}
+      </div>
     </div>
     <div class="assistant__footer">
-      <p class="assistant__status" data-assistant-status role="status" hidden>{copy.unavailable}</p>
+      <p class="assistant__status" data-assistant-status data-pending={copy.pending} data-slow={copy.slow} data-overloaded={copy.overloaded} data-interrupted={copy.interrupted} data-limited={copy.limited} role="status" hidden>{copy.unavailable}</p>
       <form class="assistant__composer" data-assistant-form>
         <div class="assistant__input-wrap">
-          <textarea class="assistant__input" data-assistant-input rows="1" maxlength="4000" placeholder={copy.placeholder} aria-label={copy.placeholder} enterkeyhint="send"></textarea>
+          <textarea class="assistant__input" data-assistant-input rows="1" maxlength="1200" placeholder={copy.placeholder} aria-label={copy.placeholder} enterkeyhint="send"></textarea>
         </div>
         <button class="assistant__send" type="submit" aria-label={copy.send} disabled>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -83,6 +107,17 @@ const copy = assistant[Astro.props.lang];
   .assistant__suggestion:hover { background: #ffffff26; }
   .assistant__suggestion:focus-visible, .assistant__send:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .assistant__messages { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; width: 100%; }
+  .assistant__messages :global(.assistant__reply) { align-self: stretch; margin: 0; white-space: pre-wrap; line-height: var(--leading-normal); }
+  .assistant__messages :global(.assistant__reply a) { color: inherit; text-decoration: underline; }
+  .assistant__answer { display: grid; gap: 12px; width: 100%; line-height: var(--leading-normal); }
+  .assistant__answer p { margin: 0; }
+  .assistant__case { display: flex; align-items: center; gap: 8px; }
+  .assistant__case { padding: 8px; border-radius: var(--radius-xl); background: #ffffff1a; color: inherit; font-size: var(--text-sm); text-decoration: none; }
+  .assistant__case:hover { background: #ffffff26; }
+  .assistant__case img { border-radius: var(--radius-md); object-fit: cover; }
+  .assistant__case span:last-child { margin-left: auto; padding-right: 4px; }
+  .assistant__tool { white-space: nowrap; }
+  .assistant__tool img { display: inline-block; margin-right: 4px; border-radius: var(--radius-md); vertical-align: -4px; }
   .assistant__messages:empty { display: none; }
   .assistant__messages :global(.assistant__message) { margin: 0; max-width: 90%; white-space: pre-wrap; }
   .assistant__suggestions[hidden] { display: none; }

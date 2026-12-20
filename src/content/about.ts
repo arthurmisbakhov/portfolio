@@ -31,12 +31,12 @@ export const about = {
         details: 'Работал над редизайном сайта и\u00a0блога, обновил визуальный стиль и\u00a0разработал сайт с\u00a0нуля на\u00a0Framer. Создал иллюстрации и\u00a0Lottie-анимации.',
       },
       {
-        company: 'SEARADAR', icon: 'searadar', role: 'Продуктовый дизайнер в\u00a0SEARADAR', dates: '2025 — 2026',
+        company: 'SEARADAR', icon: 'searadar', role: 'Продуктовый дизайнер в\u00a0SEARADAR', dates: '2022 — 2025',
         summary: 'Онлайн сервис аренды яхт. Отвечал за весь дизайн в продукте.',
         details: 'Отвечал за весь дизайн в продукте, от интерфейсов и лендингов до моушена. Разработал еженедельную подборку яхт, которая повысила вовлечённость на\u00a020% и\u00a0ARPU на\u00a05−10%, а\u00a0также оптимизировал квиз для сбора заявок, увеличив конверсию на\u00a05%.',
       },
       {
-        company: 'STARTUPS DEV', icon: 'startups-dev', role: 'UI/UX дизайнер в\u00a0STARTUPS DEV', dates: '2025 — 2026',
+        company: 'STARTUPS DEV', icon: 'startups-dev', role: 'UI/UX дизайнер в\u00a0STARTUPS DEV', dates: '2021 — 2022',
         summary: 'Проектировал веб-сервисы и\u00a0мобильные приложения для B2B и\u00a0B2C.',
         details: 'Среди проектов сервис аналитики для маркетплейсов, B2B-платформа для оптовых закупок, iOS-приложение для управления задачами и\u00a0RetailTech-приложение для автономной торговли через микромаркеты.',
       },
@@ -59,15 +59,22 @@ export const about = {
         details: 'Redesigned the website and blog, refreshed the visual style, and built the website from scratch in Framer. Created illustrations and Lottie animations.',
       },
       {
-        company: 'SEARADAR', icon: 'searadar', role: 'Product Designer at SEARADAR', dates: '2025 — 2026',
+        company: 'SEARADAR', icon: 'searadar', role: 'Product Designer at SEARADAR', dates: '2022 — 2025',
         summary: 'An online yacht charter service. I owned design across the product.',
         details: 'Owned design across the product, from interfaces and landing pages to motion. Designed weekly yacht collections that increased engagement by 20% and ARPU by 5–10%, and improved the lead generation quiz, increasing conversion by 5%.',
       },
       {
-        company: 'STARTUPS DEV', icon: 'startups-dev', role: 'UI/UX Designer at STARTUPS DEV', dates: '2025 — 2026',
+        company: 'STARTUPS DEV', icon: 'startups-dev', role: 'UI/UX Designer at STARTUPS DEV', dates: '2021 — 2022',
         summary: 'Designed web services and mobile apps for B2B and B2C.',
         details: 'Projects included a marketplace analytics service, a B2B wholesale platform, an iOS task management app, and a RetailTech app for unattended shopping through micro markets.',
       },
     ],
   },
 } satisfies Record<Locale, AboutCopy>;
+
+export const tools = [
+  { name: 'Codex', icon: 'codex' },
+  { name: 'Claude', icon: 'claude' },
+  { name: 'Grok Build', icon: 'grok-build' },
+  { name: 'Paper', icon: 'paper' },
+];
