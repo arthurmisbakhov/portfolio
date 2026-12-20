@@ -1,16 +1,10 @@
 ---
-import { about } from '../content/about';
+import { about, tools } from '../content/about';
 import type { Locale } from '../content/home';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const copy = about[lang];
-const tools = [
-  { name: 'Codex', icon: 'codex' },
-  { name: 'Claude', icon: 'claude' },
-  { name: 'Grok Build', icon: 'grok-build' },
-  { name: 'Paper', icon: 'paper' },
-];
 ---
 
 <section id="about" class="about" aria-labelledby="about-heading">
