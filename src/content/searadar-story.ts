@@ -26,7 +26,7 @@ const appHomeImage = { src: '/images/searadar/app-01.webp', width: 1200, height:
 const appBookingImage = { src: '/images/searadar/app-02.webp', width: 1200, height: 728 };
 const brandingImage = { src: '/images/searadar/branding.webp', width: 1232, height: 1521 };
 
-export const searadarStory = {
+export const searadarStory: Record<Locale, SearadarStory> = {
   ru: {
     contextHeading: 'Контекст',
     context: [
@@ -155,4 +155,4 @@ export const searadarStory = {
       },
     ],
   },
-} satisfies Record<Locale, SearadarStory>;
+};
