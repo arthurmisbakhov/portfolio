@@ -17,6 +17,14 @@ const copy = assistant[Astro.props.lang];
       </div>
       <p class="assistant__greeting">{copy.greeting}</p>
       <div class="assistant__messages" data-assistant-messages role="log" aria-label={copy.messages} aria-live="polite" aria-relevant="additions text"></div>
+      <template data-thinking>
+        <span class="assistant__thinking">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="currentColor" d="M9 3a1 1 0 0 1 2 0q0 6 6 6a1 1 0 0 1 0 2q-6 0-6 6a1 1 0 0 1-2 0q0-6-6-6a1 1 0 0 1 0-2q6 0 6-6Z" />
+          </svg>
+          <span>{copy.pending}</span>
+        </span>
+      </template>
       <div class="assistant__suggestions" data-assistant-suggestions>
         {copy.suggestions.map(item => (
           <div>
@@ -32,10 +40,12 @@ const copy = assistant[Astro.props.lang];
                   })}</p>
                 ))}
                 {item.card && (
-                  <a class="assistant__case" href={item.card.href}>
-                    <img src="/images/searadar/sr-01.webp" width="72" height="54" alt="" />
-                    <span><strong>SEARADAR</strong><br />{item.card.description}</span>
-                    <span aria-hidden="true">↗</span>
+                  <a class="assistant__case" href={item.card.href} target="_blank" rel="noopener noreferrer">
+                    <img src="/images/about/searadar.svg" width="40" height="40" alt="" />
+                    SEARADAR
+                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
                   </a>
                 )}
               </div>
@@ -45,7 +55,7 @@ const copy = assistant[Astro.props.lang];
       </div>
     </div>
     <div class="assistant__footer">
-      <p class="assistant__status" data-assistant-status data-pending={copy.pending} data-slow={copy.slow} data-overloaded={copy.overloaded} data-interrupted={copy.interrupted} data-limited={copy.limited} role="status" hidden>{copy.unavailable}</p>
+      <p class="assistant__status" data-assistant-status data-overloaded={copy.overloaded} data-interrupted={copy.interrupted} data-limited={copy.limited} role="status" hidden>{copy.unavailable}</p>
       <form class="assistant__composer" data-assistant-form>
         <div class="assistant__input-wrap">
           <textarea class="assistant__input" data-assistant-input rows="1" maxlength="1200" placeholder={copy.placeholder} aria-label={copy.placeholder} enterkeyhint="send"></textarea>
@@ -98,24 +108,53 @@ const copy = assistant[Astro.props.lang];
   }
   .summary-popup__glow[data-shader-ready] { background: oklch(17.7% .046 332.2 / 80%); box-shadow: none; }
   .assistant__content { position: relative; display: flex; flex-direction: column; gap: 24px; height: 100%; padding: 24px; }
-  .assistant__conversation { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; overflow-wrap: anywhere; }
-  .assistant__character { flex-shrink: 0; width: 55px; height: 60px; }
+  .assistant__conversation { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; overflow-wrap: anywhere;
+    margin-right: -16px;
+    padding-right: 16px;
+    mask-image: linear-gradient(transparent, black var(--fade-top, 0px), black calc(100% - var(--fade-bottom, 0px)), transparent);
+  }
+  .assistant__conversation > * { flex-shrink: 0; }
+  .assistant__character { width: 55px; height: 60px; }
   .assistant__greeting { margin: 0; font-size: var(--text-base); line-height: var(--leading-normal); }
   .assistant__suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; }
   .assistant__suggestion, .assistant__messages :global(.assistant__message) { max-width: 100%; padding: 12px; border: 0; border-radius: var(--radius-2xl); background: #ffffff1a; color: var(--white); font: inherit; font-size: var(--text-base); line-height: var(--leading-normal); text-align: left; overflow-wrap: anywhere; }
   .assistant__suggestion { max-width: 306px; cursor: pointer; transition: background 150ms ease; }
   .assistant__suggestion:hover { background: #ffffff26; }
   .assistant__suggestion:focus-visible, .assistant__send:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-  .assistant__messages { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; width: 100%; }
-  .assistant__messages :global(.assistant__reply) { align-self: stretch; margin: 0; white-space: pre-wrap; line-height: var(--leading-normal); }
+  .assistant__messages { display: flex; flex-direction: column; align-items: flex-end; gap: 32px; width: 100%; }
+  .assistant__messages:not(:empty) { margin-top: 8px; }
+  .assistant__thinking { display: flex; align-items: center; gap: 8px; }
+  .assistant__thinking span {
+    background: linear-gradient(105deg, #ffffff59 35%, white 50%, #ffffff59 65%) 100% 0 / 250% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 1.6s linear infinite;
+  }
+  :global(.assistant__quick) .assistant__thinking span { animation-duration: 350ms; animation-iteration-count: 1; }
+  @keyframes shimmer { to { background-position: 0 0; } }
   .assistant__messages :global(.assistant__reply a) { color: inherit; text-decoration: underline; }
-  .assistant__answer { display: grid; gap: 12px; width: 100%; line-height: var(--leading-normal); }
-  .assistant__answer p { margin: 0; }
-  .assistant__case { display: flex; align-items: center; gap: 8px; }
-  .assistant__case { padding: 8px; border-radius: var(--radius-xl); background: #ffffff1a; color: inherit; font-size: var(--text-sm); text-decoration: none; }
+  .assistant__answer, .assistant__messages :global(.assistant__reply) {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    width: 100%;
+    line-height: var(--leading-normal);
+  }
+  .assistant__answer p, .assistant__messages :global(.assistant__reply p) { margin: 0; white-space: pre-line; }
+  .assistant__case {
+    display: flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 8px;
+    margin-top: -9px; /* 12px between the last paragraph and the card */
+    padding: 4px 8px 4px 4px;
+    border-radius: 16px;
+    background: #ffffff1a;
+    color: inherit;
+    text-decoration: none;
+  }
   .assistant__case:hover { background: #ffffff26; }
-  .assistant__case img { border-radius: var(--radius-md); object-fit: cover; }
-  .assistant__case span:last-child { margin-left: auto; padding-right: 4px; }
+  .assistant__case img { border-radius: 12px; }
   .assistant__tool { white-space: nowrap; }
   .assistant__tool img { display: inline-block; margin-right: 4px; border-radius: var(--radius-md); vertical-align: -4px; }
   .assistant__messages:empty { display: none; }
@@ -138,8 +177,10 @@ const copy = assistant[Astro.props.lang];
   @media (max-width: 439px), (max-height: 600px) {
     .assistant__content { padding: 20px; gap: 16px; }
     .assistant__conversation { gap: 20px; }
+    .assistant__messages:not(:empty) { margin-top: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .assistant__thinking span { animation: none; color: #ffffffb3; }
     .summary-popup, .assistant__suggestion { transition: none; }
   }
 </style>

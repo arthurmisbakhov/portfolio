@@ -1,5 +1,5 @@
 import { mobileExperience, portfolioExcerpt } from '../content/assistant';
-import { ask, remember } from './assistant-chat';
+import { ask, remember, renderReply } from './assistant-chat';
 
 const popup = document.querySelector<HTMLElement>('[data-assistant]');
 const input = popup?.querySelector<HTMLTextAreaElement>('[data-assistant-input]');
@@ -9,6 +9,41 @@ const conversation = popup?.querySelector<HTMLElement>('[data-assistant-conversa
 const messages = popup?.querySelector<HTMLElement>('[data-assistant-messages]');
 const suggestions = popup?.querySelector<HTMLElement>('[data-assistant-suggestions]');
 const status = popup?.querySelector<HTMLElement>('[data-assistant-status]');
+
+async function streamPreset(template: HTMLTemplateElement, reply: HTMLElement, conversation: HTMLElement) {
+  const answer = template.content.querySelector<HTMLElement>('.assistant__answer')!.cloneNode(true) as HTMLElement;
+  const paragraphs = Array.from(answer.querySelectorAll('p'));
+  const card = answer.querySelector('.assistant__case');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let follow = conversation.scrollHeight - conversation.scrollTop - conversation.clientHeight < 32;
+  answer.replaceChildren();
+  reply.replaceWith(answer);
+  answer.setAttribute('aria-busy', 'true');
+  let nextWord = performance.now();
+  for (const paragraph of paragraphs) {
+    const nodes = Array.from(paragraph.childNodes);
+    paragraph.replaceChildren();
+    for (const node of nodes) {
+      // Keep inline tool icons and their names together.
+      const parts = node instanceof Text ? node.data.split(/(?<=\s)(?=\S)/u) : [node];
+      for (const part of parts) {
+        const word = typeof part !== 'string' || /[\p{L}\p{N}]/u.test(part);
+        const delay = nextWord - performance.now();
+        if (word && delay > 0 && !reducedMotion.matches && !document.hidden && conversation.clientHeight) {
+          await new Promise(resolve => window.setTimeout(resolve, delay));
+          follow = conversation.scrollHeight - conversation.scrollTop - conversation.clientHeight < 32;
+        }
+        if (!paragraph.parentNode) answer.append(paragraph);
+        paragraph.append(part);
+        if (word) nextWord += 22;
+        if (follow) conversation.scrollTop = conversation.scrollHeight;
+      }
+    }
+  }
+  if (card) answer.append(card);
+  answer.removeAttribute('aria-busy');
+  if (follow) conversation.scrollTop = conversation.scrollHeight;
+}
 
 if (popup && input && form && send && conversation && messages && suggestions && status) {
   const root = document.documentElement;
@@ -44,6 +79,19 @@ if (popup && input && form && send && conversation && messages && suggestions &&
     if (!viewportFrame) viewportFrame = requestAnimationFrame(updateViewport);
   }
 
+  const updateFades = () => {
+    const { scrollTop, scrollHeight, clientHeight } = conversation;
+    const fade = (distance: number) => Math.min(56, clientHeight / 4, Math.max(0, distance));
+    conversation.style.setProperty('--fade-top', fade(scrollTop) + 'px');
+    conversation.style.setProperty('--fade-bottom', fade(scrollHeight - clientHeight - scrollTop) + 'px');
+  };
+  conversation.addEventListener('scroll', updateFades, { passive: true });
+  const observer = new ResizeObserver(updateFades);
+  observer.observe(conversation);
+  observer.observe(messages);
+  observer.observe(suggestions);
+
+  const thinking = popup.querySelector<HTMLTemplateElement>('[data-thinking]')!;
   const questions = suggestions.querySelectorAll<HTMLButtonElement>('[data-assistant-question]');
 
   async function submitMessage(question?: HTMLButtonElement) {
@@ -57,55 +105,43 @@ if (popup && input && form && send && conversation && messages && suggestions &&
     const preset = question ?? Array.from(questions).find(button => button.textContent?.trim() === text);
     const template = preset?.parentElement?.querySelector('template');
     status.hidden = true;
-    if (preset && template) {
-      messages.append(template.content.cloneNode(true));
-      remember(text, Array.from(template.content.querySelectorAll('p'), p => p.textContent).join('\n'));
-      preset.parentElement!.hidden = true;
-      suggestions.hidden = Array.from(questions).every(button => button.parentElement?.hidden);
-    }
+    suggestions.hidden = true;
     if (!question) {
       input.value = '';
       resizeInput();
     }
-    conversation.scrollTop += message.getBoundingClientRect().top - conversation.getBoundingClientRect().top;
-    if (template) return;
-
-    const reply = document.createElement('p');
+    const reply = document.createElement('div');
     reply.className = 'assistant__reply';
-    messages.append(reply);
-    const local = mobileExperience(text);
+    const local = template ? undefined : mobileExperience(text);
     if (local) {
-      reply.textContent = local;
+      renderReply(reply, local);
       remember(text, local);
-      conversation.scrollTop += message.getBoundingClientRect().top - conversation.getBoundingClientRect().top;
-      return;
+    } else {
+      if (template) reply.classList.add('assistant__quick');
+      reply.append(thinking.content.cloneNode(true));
     }
+    messages.append(reply);
+    conversation.scrollTop += message.getBoundingClientRect().top - conversation.getBoundingClientRect().top - 56;
+    if (local) return;
 
     busy = true;
-    questions.forEach(button => button.disabled = true);
     resizeInput();
-    const excerpt = portfolioExcerpt(text, root.lang === 'ru' ? 'ru' : 'en');
-    const preview = document.createElement('p');
-    preview.className = 'assistant__reply';
-    const slow = window.setTimeout(() => {
-      if (status.hidden) return;
-      status.textContent = status.dataset.slow ?? unavailable;
-      if (excerpt) {
-        preview.textContent = excerpt;
-        reply.before(preview);
-      }
-    }, 8000);
-    status.textContent = status.dataset.pending ?? '';
-    status.hidden = false;
     try {
-      await ask(text, reply, conversation, status, () => preview.remove());
+      if (template) {
+        await new Promise(resolve => window.setTimeout(resolve, 350));
+        await streamPreset(template, reply, conversation);
+        remember(text, Array.from(template.content.querySelectorAll('p'), p => p.textContent).join('\n'));
+        return;
+      }
+      await ask(text, reply, conversation);
     } catch (error) {
+      const excerpt = portfolioExcerpt(text, root.lang === 'ru' ? 'ru' : 'en');
       const code = error instanceof Error ? error.message : '';
-      const overloaded = code === '503' || code === '504' || (error instanceof Error && error.name === 'TimeoutError');
-      if (reply.textContent?.trim()) {
+      const overloaded = code === '503' || code === '504';
+      if (reply.querySelector('p')) {
         status.textContent = status.dataset.interrupted ?? unavailable;
       } else if (overloaded && excerpt) {
-        reply.textContent = excerpt;
+        renderReply(reply, excerpt, true);
         remember(text, excerpt);
         status.textContent = status.dataset.overloaded ?? unavailable;
         status.hidden = false;
@@ -119,10 +155,7 @@ if (popup && input && form && send && conversation && messages && suggestions &&
       status.hidden = false;
       if (!input.value) input.value = text;
     } finally {
-      preview.remove();
-      window.clearTimeout(slow);
       busy = false;
-      questions.forEach(button => button.disabled = false);
       resizeInput();
     }
   }
