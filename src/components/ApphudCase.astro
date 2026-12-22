@@ -15,19 +15,19 @@ const posterUrl = 'https://kinescope.io/3sQd9M5DxccKk18jRUFZ8D/poster/sm.jpg';
       <h2 id="apphud-heading">
         <img src="/images/apphud/apphud-logo.svg" width="143" height="32" alt="Apphud" loading="lazy" />
       </h2>
-      <p>{copy.description}</p>
+      <p data-i18n="children">{copy.description}</p>
     </header>
 
     <div class="apphud__canvas">
       <img class="apphud__api" src="/images/apphud/img-017.svg" width="672" height="323" alt="" aria-hidden="true" loading="lazy" decoding="async" />
       <img class="apphud__subscriptions" src="/images/apphud/img-15.svg" width="399" height="191" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-      <img class="apphud__web" src="/images/apphud/img-013.webp" width="852" height="568" alt={copy.webAlt} loading="lazy" decoding="async" />
+      <img class="apphud__web" data-i18n="alt" src="/images/apphud/img-013.webp" width="852" height="568" alt={copy.webAlt} loading="lazy" decoding="async" />
       <img class="apphud__code" src="/images/apphud/img-014.svg" width="412" height="253" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-      <img class="apphud__phone" src="/images/apphud/img-012.webp" width="530" height="1060" alt={copy.phoneAlt} loading="lazy" decoding="async" />
+      <img class="apphud__phone" data-i18n="alt" src="/images/apphud/img-012.webp" width="530" height="1060" alt={copy.phoneAlt} loading="lazy" decoding="async" />
       <div class="apphud__video" aria-hidden="true">
         <div class="apphud__video-ratio">
           <img src={posterUrl} alt="" loading="lazy" decoding="async" />
-          <iframe id="apphud-video" data-background-video={videoUrl} data-desktop-only title={copy.videoTitle} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock" allowfullscreen tabindex="-1"></iframe>
+          <iframe id="apphud-video" data-i18n="title" data-background-video={videoUrl} data-desktop-only title={copy.videoTitle} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock" allowfullscreen tabindex="-1"></iframe>
         </div>
       </div>
       <div class="apphud__test" aria-hidden="true">

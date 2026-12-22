@@ -50,7 +50,9 @@ if (popup && input && form && send && conversation && messages && suggestions &&
   const viewport = window.visualViewport;
   let viewportFrame = 0;
   let busy = false;
-  const unavailable = status.textContent;
+  document.addEventListener('portfolio:language', () => {
+    status.hidden = true;
+  });
 
   function resizeInput() {
     if (!input || !send) return;
@@ -96,6 +98,7 @@ if (popup && input && form && send && conversation && messages && suggestions &&
 
   async function submitMessage(question?: HTMLButtonElement) {
     if (!input || !messages || !suggestions || !status || !conversation) return;
+    const unavailable = status.dataset.unavailable!;
     const text = (question?.textContent ?? input.value).trim();
     if (busy || !text) return;
     const message = document.createElement('p');

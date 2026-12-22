@@ -9,7 +9,7 @@ const copy = footer[lang];
 <footer id="contact" class="footer" aria-labelledby="footer-heading" data-footer>
   <div class="footer__shader" data-footer-shader aria-hidden="true"></div>
   <div class="footer__content">
-    <div class="footer__intro">
+    <div class="footer__intro" data-i18n="children">
       <h2 id="footer-heading">{copy.heading}</h2>
       <p class="footer__description">{copy.description}</p>
     </div>
@@ -17,11 +17,11 @@ const copy = footer[lang];
       <div class="footer__actions">
         <a class="footer__button footer__button--primary" href={contact.telegram} target="_blank" rel="noopener noreferrer">
           <img src="/icons/telegram.svg" width="20" height="20" alt="" />
-          <span>{home[lang].telegram}</span>
+          <span data-i18n="children">{home[lang].telegram}</span>
         </a>
-        <a class="footer__button footer__button--secondary footer__email" href={`mailto:${contact.email}`} data-copy-email={contact.email} data-copied-label={copy.copied} data-copy-error={copy.copyError} aria-label={`${copy.copyEmail}: ${contact.email}`}>
-          <span class="footer__email-default">{copy.email}</span>
-          <span class="footer__email-copied" aria-hidden="true">
+        <a class="footer__button footer__button--secondary footer__email" data-i18n="aria-label data-copied-label data-copy-error" href={`mailto:${contact.email}`} data-copy-email={contact.email} data-copied-label={copy.copied} data-copy-error={copy.copyError} aria-label={`${copy.copyEmail}: ${contact.email}`}>
+          <span class="footer__email-default" data-i18n="children">{copy.email}</span>
+          <span class="footer__email-copied" data-i18n="children" aria-hidden="true">
             {copy.copied}
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path d="M15.277 5a3.056 3.056 0 0 1 3.056 3.056v7.221a3.056 3.056 0 0 1-3.056 3.056H8.056A3.056 3.056 0 0 1 5 15.277V8.056A3.056 3.056 0 0 1 8.056 5Zm-2.777-3.333c.912 0 1.523.444 1.978 1.261a.833.833 0 1 1-1.456.81c-.184-.332-.285-.405-.522-.405H4.167a.836.836 0 0 0-.834.834v8.331c0 .267.128.515.339.671l.084.054a.833.833 0 1 1-.825 1.449 2.5 2.5 0 0 1-1.264-2.172V4.167c0-1.377 1.123-2.5 2.5-2.5Zm1.077 7.744-2.744 2.743-1.077-1.077a.833.833 0 0 0-1.179 1.179l1.667 1.666a.833.833 0 0 0 1.178 0l3.334-3.333a.833.833 0 0 0-1.179-1.178" />
@@ -31,8 +31,8 @@ const copy = footer[lang];
       </div>
       <p class="footer__location">
         <span>UTC+3</span>
-        {lang === 'ru' && <span>Санкт-Петербург</span>}
-        <span data-footer-clock hidden>· <time aria-label={copy.timeLabel}></time></span>
+        <span data-i18n="hidden" hidden={lang !== 'ru'}>Санкт-Петербург</span>
+        <span data-footer-clock hidden>· <time aria-label={copy.timeLabel} data-i18n="aria-label"></time></span>
       </p>
       <span class="footer__status" data-copy-status role="status" aria-live="polite"></span>
     </div>

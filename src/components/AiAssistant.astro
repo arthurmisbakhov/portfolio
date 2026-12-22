@@ -8,16 +8,16 @@ interface Props { lang: Locale }
 const copy = assistant[Astro.props.lang];
 ---
 
-<section class="summary-popup" id="summary-popup" popover="auto" aria-label={copy.label} data-assistant>
+<section class="summary-popup" data-i18n="aria-label" id="summary-popup" popover="auto" aria-label={copy.label} data-assistant>
   <div class="summary-popup__glow" data-assistant-glow aria-hidden="true"></div>
   <div class="assistant__content">
     <div class="assistant__conversation" data-assistant-conversation>
       <div class="assistant__character">
         <AiAvatar animations={['idle', 'eyes-blink', 'eyes-moving01', 'eyes-moving02', 'body-moving']} width={55} height={60} />
       </div>
-      <p class="assistant__greeting">{copy.greeting}</p>
-      <div class="assistant__messages" data-assistant-messages role="log" aria-label={copy.messages} aria-live="polite" aria-relevant="additions text"></div>
-      <template data-thinking>
+      <p class="assistant__greeting" data-i18n="children">{copy.greeting}</p>
+      <div class="assistant__messages" data-i18n="aria-label" data-assistant-messages role="log" aria-label={copy.messages} aria-live="polite" aria-relevant="additions text"></div>
+      <template data-thinking data-i18n="children">
         <span class="assistant__thinking">
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
             <path fill="currentColor" d="M9 3a1 1 0 0 1 2 0q0 6 6 6a1 1 0 0 1 0 2q-6 0-6 6a1 1 0 0 1-2 0q0-6-6-6a1 1 0 0 1 0-2q6 0 6-6Z" />
@@ -28,8 +28,8 @@ const copy = assistant[Astro.props.lang];
       <div class="assistant__suggestions" data-assistant-suggestions>
         {copy.suggestions.map(item => (
           <div>
-            <button class="assistant__suggestion" type="button" data-assistant-question>{item.question}</button>
-            <template>
+            <button class="assistant__suggestion" data-i18n="children" type="button" data-assistant-question>{item.question}</button>
+            <template data-i18n="children">
               <div class="assistant__answer">
                 {item.answer.map(text => (
                   <p>{text.split(/\b(Codex|Paper)\b/).map(part => {
@@ -55,12 +55,12 @@ const copy = assistant[Astro.props.lang];
       </div>
     </div>
     <div class="assistant__footer">
-      <p class="assistant__status" data-assistant-status data-overloaded={copy.overloaded} data-interrupted={copy.interrupted} data-limited={copy.limited} role="status" hidden>{copy.unavailable}</p>
+      <p class="assistant__status" data-i18n="data-unavailable data-overloaded data-interrupted data-limited" data-assistant-status data-unavailable={copy.unavailable} data-overloaded={copy.overloaded} data-interrupted={copy.interrupted} data-limited={copy.limited} role="status" hidden>{copy.unavailable}</p>
       <form class="assistant__composer" data-assistant-form>
         <div class="assistant__input-wrap">
-          <textarea class="assistant__input" data-assistant-input rows="1" maxlength="1200" placeholder={copy.placeholder} aria-label={copy.placeholder} enterkeyhint="send"></textarea>
+          <textarea class="assistant__input" data-i18n="aria-label placeholder" data-assistant-input rows="1" maxlength="1200" placeholder={copy.placeholder} aria-label={copy.placeholder} enterkeyhint="send"></textarea>
         </div>
-        <button class="assistant__send" type="submit" aria-label={copy.send} disabled>
+        <button class="assistant__send" data-i18n="aria-label" type="submit" aria-label={copy.send} disabled>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>

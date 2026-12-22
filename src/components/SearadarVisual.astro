@@ -12,22 +12,22 @@ const posterUrl = 'https://kinescope.io/gJpPbYfZVP2cpEYavarWmy/poster/sm.jpg';
   {!hero && <div class="searadar__glass" aria-hidden="true" data-case-video>
     <div class="searadar__glass-ratio">
       <img src={posterUrl} alt="" loading="lazy" decoding="async" />
-      <iframe id="searadar-video" data-background-video={videoUrl} data-desktop-only title={copy.videoTitle} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" allowfullscreen tabindex="-1"></iframe>
+      <iframe id="searadar-video" data-i18n="title" data-background-video={videoUrl} data-desktop-only title={copy.videoTitle} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" allowfullscreen tabindex="-1"></iframe>
     </div>
   </div>}
-  <div class="searadar__web" role="img" aria-label={copy.webAlt}></div>
-  <img class="searadar__assistant" src="/images/searadar/img-010.webp" width="800" height="732" alt={copy.assistantAlt} loading={hero ? 'eager' : 'lazy'} decoding="async" />
+  <div class="searadar__web" data-i18n="aria-label" role="img" aria-label={copy.webAlt}></div>
+  <img class="searadar__assistant" data-i18n="alt" src="/images/searadar/img-010.webp" width="800" height="732" alt={copy.assistantAlt} loading={hero ? 'eager' : 'lazy'} decoding="async" />
   {!hero && <>
     <div class="searadar__metric searadar__metric--engagement">
       <span class="searadar__value">+20%</span>
-      <p>{copy.engagement}</p>
+      <p data-i18n="children">{copy.engagement}</p>
     </div>
     <div class="searadar__metric searadar__metric--revenue">
       <span class="searadar__value">+10%</span>
-      <p>{copy.revenue}</p>
+      <p data-i18n="children">{copy.revenue}</p>
     </div>
   </>}
-  <img class="searadar__phone" src="/images/searadar/img-009.webp" width="530" height="1060" alt={copy.phoneAlt} loading={hero ? 'eager' : 'lazy'} decoding="async" />
+  <img class="searadar__phone" data-i18n="alt" src="/images/searadar/img-009.webp" width="530" height="1060" alt={copy.phoneAlt} loading={hero ? 'eager' : 'lazy'} decoding="async" />
 </div>
 
 <style>

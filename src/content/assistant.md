@@ -69,7 +69,7 @@ SEARADAR — сервис поиска и бронирования яхт по �
 Контакты и резюме одинаковы для обеих версий.
 
 
-- [Резюме](https://drive.google.com/file/d/1mlVxoP1hclSr9lvZ9MxePMEoz7DCBCBq/view)
+- [Резюме](https://drive.google.com/file/d/15-v7a-03oHLX2l06ctW-tu7NPoiedKbJ/view?usp=sharing)
 - [Telegram @arthuruix](https://t.me/arthuruix)
 - Почта — arthur.uix@gmail.com
 

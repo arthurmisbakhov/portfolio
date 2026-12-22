@@ -9,7 +9,7 @@ const copy = home[lang];
 
 <section class="hero" aria-labelledby="hero-heading">
   <div class="hero__content">
-    <div class="hero__intro">
+    <div class="hero__intro" data-i18n="children">
       <h1 id="hero-heading">{copy.heading}</h1>
       <p class="hero__industries">{copy.industries}</p>
     </div>
@@ -17,7 +17,7 @@ const copy = home[lang];
       <AskAiButton placement="hero" label={copy.askAi} />
       <a class="button button--primary" href={contact.telegram} target="_blank" rel="noopener noreferrer">
         <img src="/icons/telegram.svg" width="20" height="20" alt="" />
-        <span>{copy.telegram}</span>
+        <span data-i18n="children">{copy.telegram}</span>
       </a>
     </div>
   </div>

@@ -27,6 +27,9 @@ document.querySelectorAll<HTMLElement>('[data-experience]').forEach(job => {
     }
   }
 
+  document.addEventListener('portfolio:language', () => {
+    label.textContent = job.dataset.expanded === 'true' ? button.dataset.collapseLabel! : button.dataset.expandLabel!;
+  });
   setExpanded(false);
   button.hidden = false;
   button.addEventListener('click', () => setExpanded(button.getAttribute('aria-expanded') !== 'true', true));

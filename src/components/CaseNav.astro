@@ -9,9 +9,9 @@ interface Props {
 const { lang, items } = Astro.props;
 ---
 
-<nav class="case-nav" data-case-nav aria-label={lang === 'ru' ? 'Разделы кейса' : 'Case sections'} inert>
+<nav class="case-nav" data-i18n="aria-label" data-case-nav aria-label={lang === 'ru' ? 'Разделы кейса' : 'Case sections'} inert>
   <ul>
-    {items.map(item => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
+    {items.map(item => <li><a href={`#${item.id}`} data-i18n="children">{item.label}</a></li>)}
   </ul>
 </nav>
 
