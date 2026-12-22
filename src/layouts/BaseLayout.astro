@@ -28,6 +28,15 @@ const imageAlt = lang === 'ru'
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
+    {lang === 'en' && !pagePath && (
+      <script is:inline>
+        try {
+          if (localStorage.getItem('portfolio-lang') === 'ru') {
+            location.replace('/ru/' + location.search + location.hash);
+          }
+        } catch {}
+      </script>
+    )}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#000000" />
@@ -68,6 +77,8 @@ const imageAlt = lang === 'ru'
     {showFooter && <Footer lang={lang} />}
     {showBottomNav && <BottomNav lang={lang} pagePath={pagePath} />}
     <script>
+      import '../scripts/language';
+      import '../scripts/wheel-scroll';
       import '../scripts/background-video';
     </script>
   </body>

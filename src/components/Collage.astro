@@ -6,13 +6,13 @@ const { lang } = Astro.props;
 const videoUrl = 'https://kinescope.io/embed/ds5rELtP23SbB9sbPdPYBG';
 ---
 
-<section class="collage" aria-label={lang === 'ru' ? 'Мои работы и немного обо мне' : 'My work and a little about me'}>
+<section class="collage" data-i18n="aria-label" aria-label={lang === 'ru' ? 'Мои работы и немного обо мне' : 'My work and a little about me'}>
   <div class="collage__canvas">
     <div class="piece piece--music" aria-hidden="true"></div>
     <div class="piece piece--portrait" data-scroll-parallax="192">
       <div class="piece--portrait-ratio">
         <iframe
-          id="portrait-video"
+          id="portrait-video" data-i18n="title"
           data-background-video={videoUrl}
           title={lang === 'ru' ? 'Видеопортрет Артура' : 'Arthur’s video portrait'}
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;"

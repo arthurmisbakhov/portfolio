@@ -19,31 +19,31 @@ const navigation = [
 
 <article class="searadar-story">
   <div class="searadar-story__context">
-    <section class="searadar-story__copy" aria-labelledby="case-context">
+    <section class="searadar-story__copy" data-i18n="children" aria-labelledby="case-context">
       <h2 id="case-context">{copy.contextHeading}</h2>
       {copy.context.map(paragraph => <p>{paragraph}</p>)}
     </section>
   </div>
 
-  <div class="searadar-story__goal"><p>{lang === 'ru' ? <>Главная задача была сделать поиск и бронирование<br class="searadar-story__goal-break" /> яхт проще и удобнее</> : copy.goal}</p></div>
+  <div class="searadar-story__goal" data-i18n="children"><p>{lang === 'ru' ? <>Главная задача была сделать поиск и бронирование<br class="searadar-story__goal-break" /> яхт проще и удобнее</> : copy.goal}</p></div>
 
   {copy.sections.map(section =>
     <section class:list={['searadar-story__section', { 'searadar-story__section--branding': section.id === 'branding' }]} aria-labelledby={`case-${section.id}`}>
-      <div class="searadar-story__copy searadar-story__intro">
+      <div class="searadar-story__copy searadar-story__intro" data-i18n="children">
         <h2 id={`case-${section.id}`}>{section.heading}</h2>
         {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
       </div>
       {section.images.map((image, imageIndex) => <>
         <figure>
           {image ? <>
-            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
-            {image.caption && <figcaption>{image.caption}</figcaption>}
+            <img src={image.src} data-i18n="alt" alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+            {image.caption && <figcaption data-i18n="children">{image.caption}</figcaption>}
           </> : <>
             <div class="searadar-story__placeholder" aria-hidden="true"></div>
-            <figcaption>{copy.caption}</figcaption>
+            <figcaption data-i18n="children">{copy.caption}</figcaption>
           </>}
         </figure>
-        {imageIndex === 0 && section.afterFirstImage && <div class="searadar-story__copy searadar-story__detail">
+        {imageIndex === 0 && section.afterFirstImage && <div class="searadar-story__copy searadar-story__detail" data-i18n="children">
           <p>{section.afterFirstImage}</p>
         </div>}
       </>)}

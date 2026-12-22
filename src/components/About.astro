@@ -9,7 +9,7 @@ const copy = about[lang];
 
 <section id="about" class="about" aria-labelledby="about-heading">
   <div class="about__content">
-    <div class="about__intro">
+    <div class="about__intro" data-i18n="children">
       <h2 id="about-heading">{copy.heading}</h2>
       <div class="about__copy">
         <p>{copy.introduction}</p>
@@ -25,21 +25,21 @@ const copy = about[lang];
     </div>
 
     <div class="experience" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">{copy.experience}</h2>
+      <h2 id="experience-heading" data-i18n="children">{copy.experience}</h2>
       <div class="experience__list">
         {copy.jobs.map(job => (
           <article class="experience__job" data-experience>
             <header class="experience__header">
-              <h3 id={`experience-${job.icon}`}><img src={`/images/about/${job.icon}.svg`} width="24" height="24" alt="" loading="lazy" /><span>{job.role}</span></h3>
-              <p class="experience__dates">{job.dates}</p>
+              <h3 id={`experience-${job.icon}`}><img src={`/images/about/${job.icon}.svg`} width="24" height="24" alt="" loading="lazy" /><span data-i18n="children">{job.role}</span></h3>
+              <p class="experience__dates" data-i18n="children">{job.dates}</p>
             </header>
             <div class="experience__body">
-              <p>{job.summary}</p>
+              <p data-i18n="children">{job.summary}</p>
               <div class="experience__details" data-experience-details>
-                <p class="experience__preview" data-experience-preview aria-hidden="true" hidden>{job.details}</p>
-                <p id={`experience-details-${job.icon}`} data-experience-full>{job.details}</p>
+                <p class="experience__preview" data-i18n="children" data-experience-preview aria-hidden="true" hidden>{job.details}</p>
+                <p id={`experience-details-${job.icon}`} data-i18n="children" data-experience-full>{job.details}</p>
               </div>
-              <button class="experience__toggle" type="button" hidden data-experience-toggle aria-expanded="true" aria-controls={`experience-details-${job.icon}`} aria-describedby={`experience-${job.icon}`} data-expand-label={copy.expand} data-collapse-label={copy.collapse}>
+              <button class="experience__toggle" data-i18n="data-expand-label data-collapse-label" type="button" hidden data-experience-toggle aria-expanded="true" aria-controls={`experience-details-${job.icon}`} aria-describedby={`experience-${job.icon}`} data-expand-label={copy.expand} data-collapse-label={copy.collapse}>
                 <span data-experience-label>{copy.collapse}</span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </button>

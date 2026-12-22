@@ -9,14 +9,14 @@ const copy = home[lang];
 <div class="header-space">
 <header class="header">
   <div class="header__inner">
-    <a class="header__name" href={lang === 'ru' ? '/ru/' : '/'}>{copy.title}</a>
+    <a class="header__name" data-i18n="children href" href={lang === 'ru' ? '/ru/' : '/'}>{copy.title}</a>
     <div class="header__actions">
-      <a class="header__resume" href={contact.resume} target="_blank" rel="noopener noreferrer">
+      <a class="header__resume" data-i18n="children" href={contact.resume} target="_blank" rel="noopener noreferrer">
         {copy.resume}
       </a>
-      <nav class="header__languages" aria-label={lang === 'ru' ? 'Язык сайта' : 'Site language'}>
-        <a href={`/ru/${pagePath}`} lang="ru" hreflang="ru" aria-label="Русский" aria-current={lang === 'ru' ? 'page' : undefined}>RU</a>
-        <a href={`/${pagePath}`} lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      <nav class="header__languages" data-i18n="aria-label" aria-label={lang === 'ru' ? 'Язык сайта' : 'Site language'}>
+        <a href={`/ru/${pagePath}`} data-i18n="aria-current" lang="ru" hreflang="ru" aria-label="Русский" aria-current={lang === 'ru' ? 'page' : undefined}>RU</a>
+        <a href={`/${pagePath}`} data-i18n="aria-current" lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
       </nav>
     </div>
   </div>

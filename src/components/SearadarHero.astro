@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 <section id="case-intro" class="searadar-hero" aria-labelledby="searadar-title">
   <div class="searadar-hero__intro">
     <img class="searadar-hero__logo" src="/images/searadar/logo-01.svg" width="168" height="32" alt="SEARADAR" fetchpriority="high" />
-    <h1 id="searadar-title">{searadarCase[lang].heading}</h1>
+    <h1 id="searadar-title" data-i18n="children">{searadarCase[lang].heading}</h1>
   </div>
   <SearadarVisual lang={lang} hero />
 </section>

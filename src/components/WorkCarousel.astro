@@ -22,26 +22,26 @@ const images = ['vk-feed-detail', 'vk-feed', 'opentrails', 'healthcare'];
 const videoId = '9oQVzKoHZQwRzvYzi4E1q1';
 ---
 
-<section id="more-work" class="work" aria-label={copy.label} data-work-carousel>
-  <p id="work-instructions" class="work__sr-only">{copy.hint}. {copy.keyboard}</p>
-  <div class="work__rail" tabindex="0" role="region" aria-roledescription={lang === 'ru' ? 'карусель' : 'carousel'} aria-label={copy.label} aria-describedby="work-instructions" data-work-rail>
-    <div class="work__slide" role="group" aria-roledescription={lang === 'ru' ? 'слайд' : 'slide'} aria-label={`${copy.slide} 1 / 5`} data-work-slide>
+<section id="more-work" data-i18n="aria-label" class="work" aria-label={copy.label} data-work-carousel>
+  <p id="work-instructions" data-i18n="children" class="work__sr-only">{copy.hint}. {copy.keyboard}</p>
+  <div class="work__rail" data-i18n="aria-label aria-roledescription" tabindex="0" role="region" aria-roledescription={lang === 'ru' ? 'карусель' : 'carousel'} aria-label={copy.label} aria-describedby="work-instructions" data-work-rail>
+    <div class="work__slide" data-i18n="aria-label aria-roledescription" role="group" aria-roledescription={lang === 'ru' ? 'слайд' : 'slide'} aria-label={`${copy.slide} 1 / 5`} data-work-slide>
       <div class="work__card work__card--video" data-video-card>
         <div class="work__video">
-          <img src={`https://kinescope.io/${videoId}/poster/sm.jpg`} alt={copy.video} width="1280" height="720" loading="lazy" decoding="async" draggable="false" />
-          <iframe id="work-showreel" data-native-video={`https://kinescope.io/embed/${videoId}`} title={copy.video} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock" allowfullscreen></iframe>
+          <img src={`https://kinescope.io/${videoId}/poster/sm.jpg`} data-i18n="alt" alt={copy.video} width="1280" height="720" loading="lazy" decoding="async" draggable="false" />
+          <iframe id="work-showreel" data-i18n="title" data-native-video={`https://kinescope.io/embed/${videoId}`} title={copy.video} allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock" allowfullscreen></iframe>
         </div>
       </div>
     </div>
     {images.map((image, index) => (
-      <div class="work__slide" role="group" aria-roledescription={lang === 'ru' ? 'слайд' : 'slide'} aria-label={`${copy.slide} ${index + 2} / 5`} data-work-slide>
+      <div class="work__slide" data-i18n="aria-label aria-roledescription" role="group" aria-roledescription={lang === 'ru' ? 'слайд' : 'slide'} aria-label={`${copy.slide} ${index + 2} / 5`} data-work-slide>
         <div class="work__card">
-          <img src={`/images/work/${image}.webp`} alt={copy.images[index]} width="1080" height="810" loading="lazy" decoding="async" draggable="false" />
+          <img src={`/images/work/${image}.webp`} data-i18n="alt" alt={copy.images[index]} width="1080" height="810" loading="lazy" decoding="async" draggable="false" />
         </div>
       </div>
     ))}
   </div>
-  <p class="work__sr-only" aria-live="polite" aria-atomic="true" data-work-status data-label={copy.slide}></p>
+  <p class="work__sr-only" data-i18n="data-label" aria-live="polite" aria-atomic="true" data-work-status data-label={copy.slide}></p>
 </section>
 
 <script>
@@ -54,8 +54,6 @@ const videoId = '9oQVzKoHZQwRzvYzi4E1q1';
     --work-gutter: 10%;
     --work-peek: 80px;
     width: 100%;
-    max-width: var(--container-7xl);
-    margin-inline: auto;
     padding-block: 10px 100px;
     background: var(--black);
   }
@@ -105,10 +103,10 @@ const videoId = '9oQVzKoHZQwRzvYzi4E1q1';
   .work__video iframe:not([src]) { display: none; }
   .work__video iframe[data-ready] { opacity: 1; }
   .work__sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  @media (min-width: 1280px) { .work { --work-gutter: 128px; } }
+  @media (min-width: 1280px) { .work { --work-gutter: calc((100% - var(--container-7xl)) / 2 + 128px); } }
   @media (min-width: 768px) and (max-width: 1023px) { .work { --work-gutter: 6%; --work-peek: 56px; } }
   @media (max-width: 767px) {
-    .work { --work-gutter: 12px; --work-peek: 48px; max-width: 480px; padding-block: 20px 40px; }
+    .work { --work-gutter: max(12px, (100% - 480px) / 2 + 12px); --work-peek: 48px; padding-block: 20px 40px; }
     .work__card { border-radius: var(--radius-2xl); }
   }
   @media (prefers-reduced-motion: reduce) { .work__video iframe { transition: none; } }

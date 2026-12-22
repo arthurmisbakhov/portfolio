@@ -9,12 +9,12 @@ const copy = searadar[lang];
 ---
 
 <section id="projects" class="searadar" aria-labelledby="searadar-heading">
-  <a class="searadar__content" data-case-content href={lang === 'ru' ? '/ru/searadar/' : '/searadar/'} aria-label={`SEARADAR — ${copy.viewCase}`}>
+  <a class="searadar__content" data-i18n="aria-label href" data-case-content href={lang === 'ru' ? '/ru/searadar/' : '/searadar/'} aria-label={`SEARADAR — ${copy.viewCase}`}>
     <header class="searadar__intro">
       <h2 id="searadar-heading">
         <img src="/images/searadar/logo-01.svg" width="168" height="24" alt="SEARADAR" loading="lazy" />
       </h2>
-      <p>{copy.description}</p>
+      <p data-i18n="children">{copy.description}</p>
     </header>
 
     <SearadarVisual lang={lang} />

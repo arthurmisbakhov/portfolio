@@ -5,11 +5,12 @@ const nav = document.querySelector<HTMLElement>('[data-case-nav]');
 if (nav) {
   const desktop = window.matchMedia('(min-width: 1280px)');
   const footer = document.querySelector<HTMLElement>('[data-footer]');
-  const sections = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
+  const getSections = () => Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
     .flatMap(link => {
       const target = document.getElementById(link.hash.slice(1));
       return target ? [{ link, target }] : [];
     });
+  let sections = getSections();
   let frame = 0;
   let activeLink: HTMLAnchorElement | undefined;
 
@@ -40,6 +41,10 @@ if (nav) {
   };
 
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  document.addEventListener('portfolio:language', () => {
+    sections = getSections();
+    scheduleUpdate();
+  });
   window.addEventListener('resize', scheduleUpdate);
   window.addEventListener('pageshow', scheduleUpdate);
   desktop.addEventListener('change', scheduleUpdate);

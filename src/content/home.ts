@@ -3,7 +3,7 @@ export type Locale = 'en' | 'ru';
 export const contact = {
   telegram: 'https://t.me/arthuruix',
   email: 'arthur.uix@gmail.com',
-  resume: 'https://drive.google.com/file/d/1mlVxoP1hclSr9lvZ9MxePMEoz7DCBCBq/view',
+  resume: 'https://drive.google.com/file/d/15-v7a-03oHLX2l06ctW-tu7NPoiedKbJ/view?usp=sharing',
 };
 
 export const footer = {

@@ -101,6 +101,7 @@ if (nav && popup && summary) {
     scheduleUpdate();
   });
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  document.addEventListener('portfolio:language', scheduleUpdate);
   window.addEventListener('resize', scheduleUpdate);
   const resizeObserver = new ResizeObserver(scheduleUpdate);
   resizeObserver.observe(nav);
