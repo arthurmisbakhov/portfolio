@@ -13,14 +13,16 @@ export const assistant = {
           'Затем разбивает сложные сценарии на отдельные шаги, ищет, что можно упростить, и проверяет идеи на прототипах.',
           'Например, в SEARADAR Артур работал над тем, чтобы упростить весь путь от поиска яхты до бронирования и оплаты.',
         ],
-        card: { href: '/ru/searadar/', description: 'Сервис аренды яхт' },
+        card: { href: '/ru/searadar/' },
       },
       {
         question: 'В чём сильные стороны Артура?',
         answer: [
           'Артуру нравятся нестандартные задачи и продукты со сложной логикой. Ему интересно погружаться в бизнес, понимать, как устроены внутренние процессы, откуда приходят пользователи и что влияет на их решения.',
           'Он легко переключается между исследованиями, проектированием интерфейсов, визуальным дизайном и маркетингом. Это помогает ему видеть продукт целиком и учитывать, как решения в одной его части влияют на другие.',
+          'Например, для еженедельных подборок яхт в SEARADAR Артур оформил рассылку и собрал лендинг. После запуска подборок вовлечённость выросла на 20%.',
         ],
+        card: { href: '/ru/searadar/' },
       },
       {
         question: 'Как Артур использует ИИ в работе?',
@@ -34,12 +36,11 @@ export const assistant = {
     placeholder: 'Спроси меня...',
     send: 'Отправить сообщение',
     messages: 'Сообщения',
-    pending: 'Готовлю ответ…',
-    slow: 'Ответ занимает больше времени, чем обычно…',
+    pending: 'Думаю',
     overloaded: 'Сервис ИИ перегружен. Попробуй чуть позже.',
     interrupted: 'Ответ прервался. Можно повторить вопрос.',
     limited: 'Слишком много вопросов. Попробуй через минуту.',
-    unavailable: 'Не удалось получить ответ. Попробуй ещё раз или выбери готовый вопрос.',
+    unavailable: 'Не удалось получить ответ. Проверь подключение к интернету. Возможно, провайдер ограничивает доступ к сервису.',
   },
   en: {
     label: 'AI assistant',
@@ -52,14 +53,16 @@ export const assistant = {
           'He then breaks complex flows into individual steps, looks for ways to simplify them and tests his ideas with prototypes.',
           'At SEARADAR, for example, he worked on making the entire booking process easier, from finding a yacht to paying for the trip.',
         ],
-        card: { href: '/searadar/', description: 'Yacht charter service' },
+        card: { href: '/searadar/' },
       },
       {
         question: 'What are Arthur’s strengths?',
         answer: [
           'Arthur enjoys unusual challenges and products with complex logic. He likes to understand how a business runs, where users come from and what shapes their decisions.',
           'He moves easily between research, interaction design, visual design and marketing. That helps him see how a decision in one part of the product affects the rest.',
+          'At SEARADAR, for example, Arthur designed the email and built the landing page for a weekly roundup of yacht deals. Engagement rose by 20% after launch.',
         ],
+        card: { href: '/searadar/' },
       },
       {
         question: 'How does Arthur use AI in his work?',
@@ -73,12 +76,11 @@ export const assistant = {
     placeholder: 'Ask me anything...',
     send: 'Send message',
     messages: 'Messages',
-    pending: 'Thinking…',
-    slow: 'This is taking longer than usual…',
+    pending: 'Thinking',
     overloaded: 'The AI service is busy. Please try again shortly.',
     interrupted: 'The answer was interrupted. You can retry your question.',
     limited: 'Too many requests. Try again in a minute.',
-    unavailable: 'Couldn’t get a reply. Try again or pick a suggested question.',
+    unavailable: 'Couldn’t get a reply. Check your internet connection. Your provider may be restricting access to the service.',
   },
 } satisfies Record<Locale, {
   label: string;
@@ -86,13 +88,12 @@ export const assistant = {
   suggestions: {
     question: string;
     answer: string[];
-    card?: { href: string; description: string };
+    card?: { href: string };
   }[];
   placeholder: string;
   send: string;
   messages: string;
   pending: string;
-  slow: string;
   overloaded: string;
   interrupted: string;
   limited: string;
@@ -103,10 +104,10 @@ export const assistant = {
 export function mobileExperience(question: string) {
   const text = question.toLowerCase().replace(/[?!.,]/g, ' ').trim().replace(/\s+/g, ' ');
   if (/^(?:(?:привет|здравствуйте) )?(?:(?:есть|если|был)(?: ли)? )?(?:у артура )?опыт (?:работы )?(?:с |в )?(?:мобилками|мобильными приложениями|мобильных продуктах|мобильными продуктами|мобильном дизайне)(?: у артура)?$/.test(text)) {
-    return 'Да. В SEARADAR Артур проектировал приложение для повторного бронирования яхт. В STARTUPS DEV работал над iOS-приложением для управления задачами и приложением для покупок в микромаркетах.';
+    return 'Да. В SEARADAR Артур проектировал приложение для повторного бронирования яхт.\n\nВ STARTUPS DEV работал над iOS-приложением для управления задачами и приложением для покупок в микромаркетах.';
   }
   if (/^(?:does (?:arthur|he) have (?:any )?(?:experience (?:with|in) mobile apps|mobile (?:app |design )?experience)|has (?:arthur|he) worked on mobile apps)$/.test(text)) {
-    return 'Yes. At SEARADAR, Arthur designed an app for repeat yacht bookings. At STARTUPS DEV, he worked on an iOS task manager and a shopping app for micro markets.';
+    return 'Yes. At SEARADAR, Arthur designed an app for repeat yacht bookings.\n\nAt STARTUPS DEV, he worked on an iOS task manager and a shopping app for micro markets.';
   }
 }
 
